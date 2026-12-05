@@ -1,12 +1,42 @@
 # Aether AI Platform
 
-[简体中文](README.zh-CN.md) · [Architecture and technology stack](docs/architecture/overview.md)
+[简体中文](README.zh-CN.md) · [Architecture guide](docs/architecture/overview.md) · [Implementation status](IMPLEMENTATION_STATUS.md)
 
-Aether is a self-hosted platform for model routing and Agent workflows. The current foundation provides a Next.js diagnostics page, a FastAPI service, PostgreSQL migrations, Redis, and a deterministic model request through LiteLLM Proxy. Keycloak runs a development realm. Feature and release status are tracked in [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
+**Aether is a self-hosted AI gateway and Agent orchestration platform.** Its goal is to give people and applications one entry point for running specialized Agents with cloud or local models. An Agent has a role, instructions, and permissions. Aether's design keeps those properties and the task state in the application, so a compatible model can continue the same step after a provider failure.
+
+**Try it today:** the local diagnostics page sends a request through FastAPI and LiteLLM Proxy to a deterministic mock provider. It needs no GPU or paid API key. Real model routing, Agent workflows, and automatic failover are still on the roadmap.
+
+## Architecture at a glance
+
+<p align="center">
+  <img src="docs/architecture/assets/aether-target-architecture.svg" width="450" alt="Aether target architecture from the web console and identity gateway through the control plane, workers, LangGraph, and LiteLLM to cloud and private models">
+</p>
+
+*Target architecture. The diagram includes roadmap components. The [architecture guide](docs/architecture/overview.md#what-runs-today) shows the services running today.*
+
+1. **Entry and identity.** Nginx routes the Next.js web interface and API traffic. Keycloak provides the identity service. The API verifies access tokens today. Browser sign-in and tenant permissions are in progress.
+2. **Application and execution.** FastAPI owns application APIs and will enforce task and tenant policy. In the target design, Celery workers receive jobs through Redis and LangGraph runs Agent steps with checkpoints. PostgreSQL will hold durable task state.
+3. **Model access.** LiteLLM gives the API a common interface to model providers. Aether's planned routing policy chooses eligible deployments by capability, data policy, context, and budget. The current gateway has one configured local mock model.
+4. **Shared services.** PostgreSQL and Redis already run in Compose. Qdrant, S3-compatible storage, and the observability services shown above are planned.
+
+For example, if an approved cloud model rate-limits a Reviewer, the planned router can retry with a compatible Ollama model. The Reviewer keeps its Agent ID, instructions, permissions, task input, and application checkpoint. Aether would block the switch if no alternative satisfies the task policy or model requirements.
+
+## Status and technology stack
+
+| Area | Technology | Current status |
+|---|---|---|
+| Web and API | Next.js, React, TypeScript, Tailwind CSS, TanStack Query, Python 3.12, FastAPI | Local diagnostics page and API are working. |
+| Model gateway | LiteLLM Proxy, OpenAI-compatible mock | The mock request works end to end. Cloud and local model configuration and failover are planned. |
+| Database and infrastructure | PostgreSQL, SQLAlchemy, Alembic, Redis, Docker Compose, Nginx | Services start locally. Alembic applies migrations and the API checks readiness. |
+| Identity | Keycloak, PyJWT | Development realm is running. API token verification is tested with locally signed tokens. Browser login, tenant permissions and database isolation are pending. |
+| Agent runtime | LangGraph, Celery, Redis | Agent workflows, workers, checkpoints and streaming events are planned. |
+| Knowledge and operations | Qdrant, S3-compatible storage, Prometheus, Grafana, Loki, OpenTelemetry | Knowledge retrieval, telemetry and production deployment are planned. |
+
+See the [implementation plan](IMPLEMENTATION_PLAN.md) for phase order and the [release acceptance record](IMPLEMENTATION_STATUS.md#release-acceptance) for verification and remaining work.
 
 ## Start locally
 
-Requires Docker Engine, Docker Compose (plugin or standalone), Make, OpenSSL, and Python 3 for the smoke script. Initial image and dependency downloads need network access. The diagnostic makes no requests to paid providers and needs neither a GPU nor a provider API key.
+Requires Docker Engine, Docker Compose (plugin or standalone), Make, OpenSSL, and Python 3 for the smoke script. Initial image and dependency downloads need network access.
 
 ```sh
 make init
@@ -15,9 +45,19 @@ make up
 make smoke PYTHON=python3
 ```
 
-Open [the diagnostics page](http://127.0.0.1:8080/) and select **Run mock request**. Keycloak's development console is at [port 8081](http://127.0.0.1:8081/auth/). Its bootstrap user is `aether-admin`; `make init` generates the password in the ignored `.env` file. The API has an authenticated identity endpoint at `GET /api/v1/me`. Its verification is tested with locally signed tokens. Browser sign-in, Keycloak client provisioning and tenant access are still in Phase 2. Keep this development configuration bound to loopback.
+Open [the diagnostics page](http://127.0.0.1:8080/) and select **Run mock request**. The expected result is **Aether mock is ready.** The local [Keycloak development console](http://127.0.0.1:8081/auth/) uses bootstrap user `aether-admin`. `make init` generates the password in the ignored `.env` file. Keep this development configuration bound to loopback.
 
-Use `make status` and `make logs` for service details. `make down` stops services and preserves volumes. Override the development ports in `.env` if needed, and set `AETHER_BASE_URL` and `AETHER_IDENTITY_URL` to the matching URLs when running smoke.
+Use `make status` and `make logs` to inspect services. `make down` stops them and preserves volumes. If you change the default ports in `.env`, set `AETHER_BASE_URL` and `AETHER_IDENTITY_URL` to the matching URLs when running smoke.
+
+## Repository guide
+
+| Path | Contents |
+|---|---|
+| [backend/](backend/) | FastAPI app, mock provider, Alembic migrations, and backend tests |
+| [frontend/](frontend/) | Next.js diagnostics UI and pinned npm dependencies |
+| [infra/](infra/) | Nginx, Keycloak, and LiteLLM configuration |
+| [scripts/](scripts/) | Environment setup and smoke checks |
+| [docs/](docs/) | Architecture walkthroughs, API reference, and design decisions |
 
 ## Development checks
 
@@ -30,6 +70,4 @@ backend/.venv/bin/python -m pip install --require-hashes -r backend/requirements
 make test lint PYTHON=.venv/bin/python
 ```
 
-The architectural source of truth is [MASTER_PROMPT.md](MASTER_PROMPT.md). See [the implementation plan](IMPLEMENTATION_PLAN.md) and [the foundation ADR](docs/adr/0001-platform-foundation.md) for dependency order and decisions.
-
-See the [API overview](docs/api/overview.md) for the current endpoints and their response behavior.
+Read the [API overview](docs/api/overview.md) for currently exposed endpoints, the [architecture decisions](docs/adr/0001-platform-foundation.md) for implementation tradeoffs, and the [master engineering specification](MASTER_PROMPT.md) for the release target.
