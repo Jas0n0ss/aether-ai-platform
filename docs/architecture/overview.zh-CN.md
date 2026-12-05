@@ -25,7 +25,7 @@ flowchart LR
 2. 点击 **Run mock request**。FastAPI 生成固定的测试请求并发给 LiteLLM。LiteLLM 把请求转给本地模拟供应商，页面最终显示 **Aether mock is ready.**
 3. 页面还会调用就绪接口。后端检查 Alembic 写入的数据库记录、Redis 连通性和 LiteLLM 就绪状态。独立的模型诊断则验证 LiteLLM 能实际转发请求并取回模型响应。
 
-Keycloak 目前提供名为 `aether` 的开发身份域（realm）。API 的 `GET /api/v1/me` 会检查访问令牌的签名、签发者、接收方和有效期。令牌校验已经用本地签名的令牌做过测试，部署后的接口也会拒绝未携带令牌的请求。浏览器登录和租户权限仍在开发中。
+Keycloak 目前提供名为 `aether` 的开发身份域（realm）。API 的 `GET /api/v1/me` 会检查访问令牌的签名、签发者、接收方和有效期。开发环境的浏览器登录采用授权码流程和 S256 PKCE。API 接受该身份域签发的有效访问令牌，并拒绝未携带令牌的请求。租户权限仍在开发中。
 
 ## 技术栈与职责
 

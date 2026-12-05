@@ -1,6 +1,10 @@
+import { connection } from "next/server";
+import { IdentityPanel } from "./identity-panel";
 import { Diagnostics } from "./diagnostics";
 
-export default function Home() {
+export default async function Home() {
+  await connection();
+  const identityUrl = process.env.AETHER_WEB_IDENTITY_URL;
   return (
     <main className="mx-auto max-w-3xl px-6 py-16">
       <header className="mb-10">
@@ -9,6 +13,7 @@ export default function Home() {
           Check platform readiness and run a local model diagnostic.
         </p>
       </header>
+      {identityUrl && <IdentityPanel identityUrl={identityUrl} />}
       <Diagnostics />
     </main>
   );

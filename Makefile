@@ -3,9 +3,9 @@ PYTHON ?= python3.12
 ENV_FILE ?= .env
 DC = $(COMPOSE) --env-file $(ENV_FILE)
 
-.PHONY: help init config up down logs status migrate lint test build smoke
+.PHONY: help init config up identity-config down logs status migrate lint test build smoke
 help:
-	@printf '%s\n' 'make init config up down logs status migrate lint test build smoke'
+	@printf '%s\n' 'make init config up identity-config down logs status migrate lint test build smoke'
 
 init:
 	sh scripts/init.sh
@@ -15,6 +15,10 @@ config:
 
 up:
 	$(DC) up --build --wait
+	$(MAKE) identity-config
+
+identity-config:
+	$(DC) exec -T keycloak bash -s < infra/keycloak/configure-web-client.sh
 
 down:
 	$(DC) down

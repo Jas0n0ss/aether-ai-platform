@@ -25,7 +25,7 @@ flowchart LR
 2. Click **Run mock request**. FastAPI constructs a fixed test request and sends it to LiteLLM. LiteLLM forwards it to the local mock provider, which returns **Aether mock is ready.**
 3. The page also calls the readiness endpoint. The backend checks for a database record created by Alembic, pings Redis, and checks whether LiteLLM is ready. The separate model diagnostic verifies that a completion can actually pass through LiteLLM.
 
-Keycloak currently hosts a development identity domain called the `aether` realm. The API's `GET /api/v1/me` endpoint verifies an access token against configured signing keys, issuer, audience, and expiration. Token validation has been tested with locally signed tokens, and the deployed endpoint rejects requests without a token. Browser login and tenant permissions are still in progress.
+Keycloak currently hosts a development identity domain called the `aether` realm. The API's `GET /api/v1/me` endpoint verifies an access token against configured signing keys, issuer, audience, and expiration. The development browser flow uses Authorization Code with S256 PKCE. The API accepts a valid realm-issued access token and rejects requests without a token. Tenant permissions are still in progress.
 
 ## Technology stack
 

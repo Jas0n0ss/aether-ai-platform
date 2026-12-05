@@ -8,7 +8,7 @@
 | Diagnostics through browser and gateway | TESTED | HTTP smoke returned the deterministic mock completion. Playwright clicked **Run mock request** and displayed **Aether mock is ready.** |
 | Local quality checks | TESTED | Frontend type check and production build passed. Ruff, mypy, and all 13 backend tests passed in Python 3.12. A mock transport fixture was corrected to use the asynchronous ASGI transport. Two dependency deprecation warnings remain. |
 | GitHub Actions | IMPLEMENTED | `.github/workflows/ci.yml` runs locked backend checks and full Compose smoke. Hosted CI has not run. |
-| Phase 2 identity and security | IN_PROGRESS | ADR 0002 and `backend/app/auth/tokens.py`. Signed-token tests cover valid identity and rejection of absent credentials, wrong audience, wrong issuer, expired tokens, ID tokens and wrong signatures. Keycloak client provisioning, browser login, membership, RLS and audit are pending. |
+| Phase 2 identity and security | IN_PROGRESS | ADR 0002 and `backend/app/auth/tokens.py`. Signed-token tests cover valid identity and rejection of absent credentials, wrong audience, wrong issuer, expired tokens, ID tokens and wrong signatures. Browser login and logout are implemented and verified against the development realm. Tenant membership, RLS and audit are pending. |
 | Phases 3–10 | NOT_STARTED | See IMPLEMENTATION_PLAN.md. |
 
 ## Release acceptance
@@ -19,7 +19,7 @@
 | AC-02 | PASS | Compose config validation exited zero. |
 | AC-03 | PASS | Phase 1 Compose stack started, migration job exited successfully. |
 | AC-04 | PASS | Alembic reported current head after startup. |
-| AC-05 | NOT VERIFIED | Realm discovery works. Aether login is not implemented. |
+| AC-05 | PASS | Playwright exercised Keycloak Authorization Code with S256 PKCE, received a 200 from `/api/v1/me` with a real Keycloak access token, and returned to the signed-out page after logout. |
 | AC-06 | NOT VERIFIED | Signed-token verification tested for `GET /api/v1/me`. Tenant and project authorization are incomplete. |
 | AC-07 | NOT VERIFIED | Cross-tenant isolation is Phase 2. |
 | AC-08 | NOT VERIFIED | Agent definitions are Phase 4. |
@@ -48,12 +48,12 @@
 
 ## Verification after the Phase 2 identity slice
 
-The Compose smoke test again passed. It covered the migration head, frontend HTML, health probes, the deterministic LiteLLM response, HTTP 401 for a missing token through Nginx, and Keycloak discovery and signing-key metadata. Backend tests use locally signed tokens and do not claim real Keycloak browser sign-in.
+The Compose smoke test again passed. It covered the migration head, frontend HTML, health probes, the deterministic LiteLLM response, HTTP 401 for a missing token through Nginx, and Keycloak discovery and signing-key metadata. Backend unit tests use locally signed tokens. A separate Playwright run verified real Keycloak browser sign-in and logout on an isolated Compose stack.
 
 ## Current limitations
 
-The stack is for local development on loopback. Keycloak uses its development database. API and migration currently share the development database owner; Phase 2 must split the runtime and migration database roles before serving tenant data. The standalone gateway is configured only for the deterministic mock. Keycloak-issued access tokens and the browser login flow are not yet verified.
+The stack is for local development on loopback. Keycloak uses its development database. API and migration currently share the development database owner; Phase 2 must split the runtime and migration database roles before serving tenant data. The standalone gateway is configured only for the deterministic mock. The local sign-in panel keeps tokens in memory. Reloading the application can require selecting Sign in again.
 
 ## Next implementation step
 
-Provision the Keycloak public web client with Authorization Code and PKCE, explicit redirect origins, and an access-token audience mapper for `aether-api`. Provide an idempotent upgrade path for the existing development realm. Connect browser login and verify a real Keycloak-issued token against `GET /api/v1/me` before adding PostgreSQL membership and RLS.
+Add PostgreSQL tenant and project membership with a separate restricted runtime role and RLS. Resolve memberships from the verified Keycloak subject, add authorized tenant and project API reads, and verify isolation with two identities.

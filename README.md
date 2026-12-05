@@ -26,7 +26,7 @@ Aether aims to give people and applications one entry point for running speciali
 
 *Target architecture. See the [architecture guide](docs/architecture/overview.md#what-runs-today) for the services running today.*
 
-1. **Entry and identity.** Nginx routes the Next.js web interface and API traffic. Keycloak provides the identity service. The API verifies access tokens today. Browser sign-in and tenant permissions are in progress.
+1. **Entry and identity.** Nginx routes the Next.js web interface and API traffic. Keycloak provides the identity service. The browser signs in through Keycloak, and FastAPI verifies access tokens. Tenant permissions are in progress.
 2. **Application and execution.** FastAPI owns application APIs and will enforce task and tenant policy. In the target design, Celery workers receive jobs through Redis and LangGraph runs Agent steps with checkpoints. PostgreSQL will hold durable task state.
 3. **Model access.** LiteLLM gives the API a common interface to model providers. Aether's planned routing policy chooses eligible deployments by capability, data policy, context, and budget. The current gateway has one configured local mock model.
 4. **Shared services.** PostgreSQL and Redis already run in Compose. Qdrant, S3-compatible storage, and the observability services shown above are planned.
@@ -40,7 +40,7 @@ For example, if an approved cloud model rate-limits a Reviewer, the planned rout
 | Web and API | Next.js, React, TypeScript, Tailwind CSS, TanStack Query, Python 3.12, FastAPI | Local diagnostics page and API are working. |
 | Model gateway | LiteLLM Proxy, OpenAI-compatible mock | The mock request works end to end. Cloud and local model configuration and failover are planned. |
 | Database and infrastructure | PostgreSQL, SQLAlchemy, Alembic, Redis, Docker Compose, Nginx | Services start locally. Alembic applies migrations and the API checks readiness. |
-| Identity | Keycloak, PyJWT | Development realm is running. API token verification is tested with locally signed tokens. Browser login, tenant permissions and database isolation are pending. |
+| Identity | Keycloak, PyJWT | Development realm is running. Browser login uses Authorization Code with S256 PKCE. Tenant permissions and database isolation are pending. |
 | Agent runtime | LangGraph, Celery, Redis | Agent workflows, workers, checkpoints and streaming events are planned. |
 | Knowledge and operations | Qdrant, S3-compatible storage, Prometheus, Grafana, Loki, OpenTelemetry | Knowledge retrieval, telemetry and production deployment are planned. |
 
@@ -83,3 +83,5 @@ make test lint PYTHON=.venv/bin/python
 ```
 
 Read the [API overview](docs/api/overview.md) for currently exposed endpoints, the [architecture decisions](docs/adr/0001-platform-foundation.md) for implementation tradeoffs, and the [master engineering specification](MASTER_PROMPT.md) for the release target.
+
+To sign in, create an enabled user in the Keycloak **aether** realm and set a password, then select **Sign in** on the diagnostics page. The bootstrap administrator manages Keycloak from the **master** realm. `make up` configures the public web client for the local app address. After a port change or when upgrading an existing development realm, run `make identity-config` with the same Compose configuration.

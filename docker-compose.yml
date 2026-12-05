@@ -93,6 +93,8 @@ services:
 
   frontend:
     build: ./frontend
+    environment:
+      AETHER_WEB_IDENTITY_URL: http://127.0.0.1:${AETHER_IDENTITY_PORT:-8081}/auth
     networks: [edge]
     healthcheck:
       test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
@@ -116,6 +118,7 @@ services:
       KC_BOOTSTRAP_ADMIN_USERNAME: aether-admin
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?Run make init}
       KC_HEALTH_ENABLED: "true"
+      AETHER_PORT: ${AETHER_PORT:-8080}
     volumes:
       - keycloakdata:/opt/keycloak/data
       - ./infra/keycloak/aether-realm.json:/opt/keycloak/data/import/aether-realm.json:ro

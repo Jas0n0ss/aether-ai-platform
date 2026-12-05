@@ -26,7 +26,7 @@ Aether 让用户和应用通过同一个入口，用云端或本地模型运行�
 
 *此图展示目标架构。当前运行的服务见[架构指南](docs/architecture/overview.zh-CN.md#当前运行架构)。*
 
-1. **入口与身份。** Nginx 转发 Next.js 网页和 API 请求。Keycloak 提供身份服务。API 已能校验访问令牌，浏览器登录和租户权限仍在开发中。
+1. **入口与身份。** Nginx 转发 Next.js 网页和 API 请求。Keycloak 提供身份服务。网页通过 Keycloak 登录，FastAPI 校验访问令牌。租户权限仍在开发中。
 2. **应用与任务执行。** FastAPI 提供应用接口，未来会执行任务和租户策略。目标架构中，Celery Worker 通过 Redis 接收任务，LangGraph 执行 Agent 步骤并保存检查点，PostgreSQL 持久化任务状态。
 3. **模型接入。** LiteLLM 提供统一模型接口。计划中的 Aether 路由层会按模型能力、数据策略、上下文和预算选择符合条件的部署。网关目前只配置了一个本地模拟模型。
 4. **共享服务。** PostgreSQL 和 Redis 已随 Compose 启动。图中的 Qdrant、S3 兼容对象存储和可观测性服务属于后续阶段。
@@ -40,7 +40,7 @@ Aether 让用户和应用通过同一个入口，用云端或本地模型运行�
 | 网页与 API | Next.js、React、TypeScript、Tailwind CSS、TanStack Query、Python 3.12、FastAPI | 本地诊断页面和 API 已跑通。 |
 | 模型网关 | LiteLLM Proxy、兼容 OpenAI API 的模拟供应商 | 模拟请求已端到端验证。云端和本地模型配置、回退仍在规划中。 |
 | 数据库与基础设施 | PostgreSQL、SQLAlchemy、Alembic、Redis、Docker Compose、Nginx | 服务可在本地启动，数据库迁移和 API 就绪检查已验证。 |
-| 身份 | Keycloak、PyJWT | 开发身份域已运行，API 令牌验证已用本地签名令牌测试。浏览器登录、租户权限和数据库隔离待完成。 |
+| 身份 | Keycloak、PyJWT | 开发身份域已运行，网页采用授权码流程和 S256 PKCE。租户权限和数据库隔离待完成。 |
 | Agent 执行 | LangGraph、Celery、Redis | 工作流、后台任务、检查点和事件推送在路线图中。 |
 | 知识库与运维 | Qdrant、S3 兼容存储、Prometheus、Grafana、Loki、OpenTelemetry | 知识检索、可观测性和生产部署在路线图中。 |
 
@@ -72,3 +72,5 @@ make smoke PYTHON=python3
 | [docs/](docs/) | 架构指南、API 参考和设计决策 |
 
 当前端点见 [API 概览](docs/api/overview.md)，开发检查命令见 [English README](README.md#development-checks)，完整发布目标见[主工程规范](MASTER_PROMPT.md)。
+
+登录前，在 Keycloak 的 **aether** Realm 新建一个启用的用户并设置密码，再到诊断页面点击 **Sign in**。初始管理员位于 **master** Realm，用于管理 Keycloak。启动时 `make up` 会配置网页客户端。修改端口或升级已有开发 Realm 后，可用同一份 Compose 配置运行 `make identity-config`。
