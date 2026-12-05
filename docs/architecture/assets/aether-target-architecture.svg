@@ -1,106 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1218" viewBox="0 0 1120 1218" xml:lang="en" role="img" aria-labelledby="title desc">
-  <title id="title">How a request flows through Aether</title>
-  <desc id="desc">From a task in the browser to a model response and a saved result. Local diagnostic · no provider API key or GPU. Retry on another eligible model with the same Agent ID, role version, inputs and checkpoint. If none is eligible, record the failure and return the reason to the user.</desc>
-  <defs>
-    <marker id="live-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M2 1 8 5 2 9" fill="none" stroke="#69ded0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-    <marker id="plan-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M2 1 8 5 2 9" fill="none" stroke="#c3afff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-  </defs>
-  <g font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
-    <rect x="0" y="0" width="1120" height="1218" rx="23" fill="#101724"/>
-    <text x="44" y="65" font-size="41" fill="#f7f9ff" font-weight="720" text-anchor="start">How a request flows through Aether</text>
-    <text x="45" y="100" font-size="23" fill="#afbed3" font-weight="400" text-anchor="start">From a task in the browser to a model response and a saved result</text>
-    <rect x="44" y="123" width="1032" height="188" rx="14" fill="#14262d" stroke="#3e8d88" stroke-width="1.4"/>
-    <text x="65" y="155" font-size="23" fill="#69ded0" font-weight="700" text-anchor="start">Verified today</text>
-    <text x="1052" y="155" font-size="19" fill="#b9d0d4" font-weight="400" text-anchor="end">Local diagnostic · no provider API key or GPU</text>
-    <rect x="65" y="178" width="231" height="66" rx="9" fill="#19333a" stroke="#40636b" stroke-width="1.4"/>
-    <text x="180.5" y="205" font-size="21" fill="#f7f9ff" font-weight="650" text-anchor="middle">Browser</text>
-    <text x="180.5" y="230" font-size="17" fill="#c6dbdf" font-weight="400" text-anchor="middle">Click Run mock request</text>
-    <path d="M297 211h16" fill="none" stroke="#69ded0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#live-arrow)"/>
-    <rect x="314" y="178" width="231" height="66" rx="9" fill="#19333a" stroke="#40636b" stroke-width="1.4"/>
-    <text x="429.5" y="205" font-size="21" fill="#f7f9ff" font-weight="650" text-anchor="middle">FastAPI</text>
-    <text x="429.5" y="230" font-size="17" fill="#c6dbdf" font-weight="400" text-anchor="middle">Fixed test message</text>
-    <path d="M546 211h16" fill="none" stroke="#69ded0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#live-arrow)"/>
-    <rect x="563" y="178" width="231" height="66" rx="9" fill="#19333a" stroke="#40636b" stroke-width="1.4"/>
-    <text x="678.5" y="205" font-size="21" fill="#f7f9ff" font-weight="650" text-anchor="middle">LiteLLM Proxy</text>
-    <text x="678.5" y="230" font-size="17" fill="#c6dbdf" font-weight="400" text-anchor="middle">Forward as a model call</text>
-    <path d="M795 211h16" fill="none" stroke="#69ded0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#live-arrow)"/>
-    <rect x="812" y="178" width="231" height="66" rx="9" fill="#19333a" stroke="#40636b" stroke-width="1.4"/>
-    <text x="927.5" y="205" font-size="21" fill="#f7f9ff" font-weight="650" text-anchor="middle">Local mock</text>
-    <text x="927.5" y="230" font-size="17" fill="#c6dbdf" font-weight="400" text-anchor="middle">Return a fixed response</text>
-    <path d="M927 245v20H181v-19" fill="none" stroke="#69ded0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#live-arrow)"/>
-    <text x="554" y="293" font-size="18" fill="#c6dbdf" font-weight="400" text-anchor="middle">HTTP response returns through the gateway and API to the browser</text>
-    <text x="44" y="360" font-size="28" fill="#c3afff" font-weight="700" text-anchor="start">Planned task lifecycle</text>
-    <text x="1076" y="358" font-size="20" fill="#b6c3d9" font-weight="400" text-anchor="end">Example · Ask a Reviewer to review a draft</text>
-    <rect x="44" y="381" width="642" height="101" rx="14" fill="#202139" stroke="#6e6298" stroke-width="1.4"/>
-    <rect x="733" y="381" width="343" height="101" rx="14" fill="#192436" stroke="#465a75" stroke-width="1.4"/>
-    <rect x="60" y="396" width="33" height="33" rx="9" fill="#524374"/>
-    <text x="76.5" y="420" font-size="21" fill="#f7f9ff" font-weight="700" text-anchor="middle">1</text>
-    <text x="110" y="414" font-size="24" fill="#f7f9ff" font-weight="700" text-anchor="start">Submit the task</text>
-    <text x="110" y="442" font-size="19.5" fill="#d5dfef" font-weight="400" text-anchor="start">Next.js → Nginx → FastAPI</text>
-    <text x="110" y="466" font-size="19.5" fill="#d5dfef" font-weight="400" text-anchor="start">The browser sends the draft, workflow choice and access token.</text>
-    <text x="751" y="411" font-size="21" fill="#eff3fc" font-weight="680" text-anchor="start">Keycloak</text>
-    <text x="751" y="439" font-size="16.7" fill="#c0d0e7" font-weight="400" text-anchor="start">Signing keys and identity</text>
-    <text x="751" y="463" font-size="16.7" fill="#c0d0e7" font-weight="400" text-anchor="start">Aether checks tenant membership.</text>
-    <path d="M700 431h20" fill="none" stroke="#8195b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5"/>
-    <path d="M77 483v34" fill="none" stroke="#c3afff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#plan-arrow)" stroke-dasharray="5 4"/>
-    <text x="110" y="506" font-size="17.5" fill="#cfc2f4" font-weight="580" text-anchor="start">Draft + access token</text>
-    <rect x="44" y="518" width="642" height="101" rx="14" fill="#202139" stroke="#6e6298" stroke-width="1.4"/>
-    <rect x="733" y="518" width="343" height="101" rx="14" fill="#192436" stroke="#465a75" stroke-width="1.4"/>
-    <rect x="60" y="533" width="33" height="33" rx="9" fill="#524374"/>
-    <text x="76.5" y="557" font-size="21" fill="#f7f9ff" font-weight="700" text-anchor="middle">2</text>
-    <text x="110" y="551" font-size="24" fill="#f7f9ff" font-weight="700" text-anchor="start">Check access and queue the job</text>
-    <text x="110" y="579" font-size="19.5" fill="#d5dfef" font-weight="400" text-anchor="start">FastAPI validates identity, tenant access and data policy.</text>
-    <text x="110" y="603" font-size="19.5" fill="#d5dfef" font-weight="400" text-anchor="start">It saves the task, queues its ID and returns that ID to the browser.</text>
-    <text x="751" y="548" font-size="21" fill="#eff3fc" font-weight="680" text-anchor="start">PostgreSQL + Redis</text>
-    <text x="751" y="576" font-size="16.7" fill="#c0d0e7" font-weight="400" text-anchor="start">PostgreSQL stores tasks and checkpoints.</text>
-    <text x="751" y="600" font-size="16.7" fill="#c0d0e7" font-weight="400" text-anchor="start">Redis delivers jobs containing task IDs.</text>
-    <path d="M700 568h20" fill="none" stroke="#8195b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5"/>
-    <path d="M77 620v34" fill="none" stroke="#c3afff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#plan-arrow)" stroke-dasharray="5 4"/>
-    <text x="110" y="643" font-size="17.5" fill="#cfc2f4" font-weight="580" text-anchor="start">Job with task ID</text>
-    <rect x="44" y="655" width="642" height="101" rx="14" fill="#202139" stroke="#6e6298" stroke-width="1.4"/>
-    <rect x="733" y="655" width="343" height="101" rx="14" fill="#192436" stroke="#465a75" stroke-width="1.4"/>
-    <rect x="60" y="670" width="33" height="33" rx="9" fill="#524374"/>
-    <text x="76.5" y="694" font-size="21" fill="#f7f9ff" font-weight="700" text-anchor="middle">3</text>
-    <text x="110" y="688" font-size="24" fill="#f7f9ff" font-weight="700" text-anchor="start">Build the Agent step</text>
-    <text x="110" y="716" font-size="19.5" fill="#d5dfef" font-weight="400" text-anchor="start">A Celery worker loads task state. LangGraph selects the Agent.</text>
-    <text x="110" y="740" font-size="19.5" fill="#d5dfef" font-weight="400" text-anchor="start">Aether loads its role version, instructions and authorized context.</text>
-    <text x="751" y="685" font-size="21" fill="#eff3fc" font-weight="680" text-anchor="start">Knowledge sources</text>
-    <text x="751" y="713" font-size="16.7" fill="#c0d0e7" font-weight="400" text-anchor="start">Object storage holds original documents.</text>
-    <text x="751" y="737" font-size="16.7" fill="#c0d0e7" font-weight="400" text-anchor="start">Qdrant retrieves permitted excerpts.</text>
-    <path d="M700 705h20" fill="none" stroke="#8195b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5"/>
-    <path d="M77 757v34" fill="none" stroke="#c3afff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#plan-arrow)" stroke-dasharray="5 4"/>
-    <text x="110" y="780" font-size="17.5" fill="#cfc2f4" font-weight="580" text-anchor="start">Instructions + selected context</text>
-    <rect x="44" y="792" width="642" height="101" rx="14" fill="#202139" stroke="#6e6298" stroke-width="1.4"/>
-    <rect x="733" y="792" width="343" height="101" rx="14" fill="#192436" stroke="#465a75" stroke-width="1.4"/>
-    <rect x="60" y="807" width="33" height="33" rx="9" fill="#524374"/>
-    <text x="76.5" y="831" font-size="21" fill="#f7f9ff" font-weight="700" text-anchor="middle">4</text>
-    <text x="110" y="825" font-size="24" fill="#f7f9ff" font-weight="700" text-anchor="start">Route and call a model</text>
-    <text x="110" y="853" font-size="19.5" fill="#d5dfef" font-weight="400" text-anchor="start">Check data policy, capabilities, context limits and budget.</text>
-    <text x="110" y="877" font-size="19.5" fill="#d5dfef" font-weight="400" text-anchor="start">LiteLLM sends the approved prompt to an eligible provider.</text>
-    <text x="751" y="822" font-size="21" fill="#eff3fc" font-weight="680" text-anchor="start">Provider boundary</text>
-    <text x="751" y="850" font-size="16.7" fill="#c0d0e7" font-weight="400" text-anchor="start">Cloud only when data policy permits.</text>
-    <text x="751" y="874" font-size="16.7" fill="#c0d0e7" font-weight="400" text-anchor="start">Eligible local models handle private data.</text>
-    <path d="M700 842h20" fill="none" stroke="#8195b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5"/>
-    <path d="M77 894v34" fill="none" stroke="#c3afff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#plan-arrow)" stroke-dasharray="5 4"/>
-    <text x="110" y="917" font-size="17.5" fill="#cfc2f4" font-weight="580" text-anchor="start">Model response + usage</text>
-    <rect x="44" y="929" width="642" height="101" rx="14" fill="#202139" stroke="#6e6298" stroke-width="1.4"/>
-    <rect x="733" y="929" width="343" height="101" rx="14" fill="#192436" stroke="#465a75" stroke-width="1.4"/>
-    <rect x="60" y="944" width="33" height="33" rx="9" fill="#524374"/>
-    <text x="76.5" y="968" font-size="21" fill="#f7f9ff" font-weight="700" text-anchor="middle">5</text>
-    <text x="110" y="962" font-size="24" fill="#f7f9ff" font-weight="700" text-anchor="start">Validate and save the result</text>
-    <text x="110" y="990" font-size="19.5" fill="#d5dfef" font-weight="400" text-anchor="start">Check the model output against the Agent’s expected format.</text>
-    <text x="110" y="1014" font-size="19.5" fill="#d5dfef" font-weight="400" text-anchor="start">Save the result, execution events and usage to PostgreSQL.</text>
-    <text x="751" y="959" font-size="21" fill="#eff3fc" font-weight="680" text-anchor="start">Back to the browser</text>
-    <text x="751" y="987" font-size="16.7" fill="#c0d0e7" font-weight="400" text-anchor="start">Task ID → progress events (SSE).</text>
-    <text x="751" y="1011" font-size="16.7" fill="#c0d0e7" font-weight="400" text-anchor="start">The API returns the saved final result.</text>
-    <path d="M700 979h20" fill="none" stroke="#8195b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5"/>
-    <rect x="44" y="1062" width="1032" height="113" rx="14" fill="#26213a" stroke="#6e6298" stroke-width="1.4"/>
-    <text x="65" y="1095" font-size="23" fill="#c3afff" font-weight="700" text-anchor="start">If a provider is rate-limited</text>
-    <text x="65" y="1125" font-size="21" fill="#eef0f9" font-weight="400" text-anchor="start">Retry on another eligible model with the same Agent ID, role version, inputs and checkpoint.</text>
-    <text x="65" y="1153" font-size="19" fill="#c7cbe1" font-weight="400" text-anchor="start">If none is eligible, record the failure and return the reason to the user.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="570" height="924" viewBox="0 0 380 616" role="img" aria-labelledby="title desc">
+  <title id="title">Aether AI Platform target architecture</title>
+  <desc id="desc">The enterprise console leads through identity, the control plane, durable execution, and the LangGraph Agent runtime to LiteLLM, then branches to cloud and private AI. Shared infrastructure is listed below.</desc>
+  <rect width="380" height="616" rx="12" fill="#101722" />
+  <g transform="translate(20 18)" font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#edf2fa">
+    <rect x="45" y="8" width="250" height="38" rx="7" fill="#64748b" fill-opacity=".14" stroke="#64748b" />
+    <text x="170" y="24" font-size="11" font-weight="600" fill="#edf2fa" text-anchor="middle">Users / Applications / API Clients</text>
+    <text x="170" y="37" font-size="9" fill="#edf2fa" text-anchor="middle">Next.js Enterprise Console</text>
+    <path d="M170 46V61" stroke="#edf2fa" opacity=".5" />
+    <rect x="45" y="61" width="250" height="38" rx="7" fill="#64748b" fill-opacity=".14" stroke="#64748b" />
+    <text x="170" y="77" font-size="11" font-weight="600" text-anchor="middle" fill="#edf2fa">Nginx + Keycloak</text>
+    <text x="170" y="90" font-size="9" text-anchor="middle" fill="#edf2fa">Gateway · SSO · RBAC</text>
+    <path d="M170 99V114" stroke="#edf2fa" opacity=".5" />
+    <rect x="15" y="114" width="310" height="61" rx="7" fill="#3b82f6" fill-opacity=".10" stroke="#3b82f6" />
+    <text x="170" y="132" font-size="12" font-weight="600" text-anchor="middle" fill="#edf2fa">Aether Control Plane</text>
+    <rect x="24" y="142" width="94" height="23" rx="4" fill="#3b82f6" fill-opacity=".12" />
+    <text x="71" y="157" font-size="9" text-anchor="middle" fill="#edf2fa">Agent Registry</text>
+    <rect x="123" y="142" width="94" height="23" rx="4" fill="#3b82f6" fill-opacity=".12" />
+    <text x="170" y="157" font-size="9" text-anchor="middle" fill="#edf2fa">Model Registry</text>
+    <rect x="222" y="142" width="94" height="23" rx="4" fill="#3b82f6" fill-opacity=".12" />
+    <text x="269" y="157" font-size="9" text-anchor="middle" fill="#edf2fa">Policy Engine</text>
+    <path d="M170 175V190" stroke="#edf2fa" opacity=".5" />
+    <rect x="45" y="190" width="250" height="35" rx="7" fill="#64748b" fill-opacity=".12" stroke="#64748b" />
+    <text x="170" y="204" font-size="11" font-weight="600" text-anchor="middle" fill="#edf2fa">Durable Queue + Workers</text>
+    <text x="170" y="217" font-size="9" text-anchor="middle" fill="#edf2fa">Async Tasks · Checkpoints · Events</text>
+    <path d="M170 225V240" stroke="#edf2fa" opacity=".5" />
+    <rect x="15" y="240" width="310" height="106" rx="7" fill="#8b5cf6" fill-opacity=".09" stroke="#8b5cf6" />
+    <text x="170" y="257" font-size="12" font-weight="600" text-anchor="middle" fill="#edf2fa">LangGraph Agent Runtime</text>
+    <rect x="110" y="266" width="120" height="22" rx="4" fill="#8b5cf6" fill-opacity=".18" />
+    <text x="170" y="280" font-size="10" text-anchor="middle" fill="#edf2fa">Supervisor Agent</text>
+    <path d="M170 288V295M66 295H274M66 295V302M170 295V302M274 295V302" stroke="#8b5cf6" fill="none" />
+    <rect x="24" y="302" width="84" height="24" rx="4" fill="#8b5cf6" fill-opacity=".15" />
+    <text x="66" y="317" font-size="10" text-anchor="middle" fill="#edf2fa">Planner</text>
+    <rect x="128" y="302" width="84" height="24" rx="4" fill="#8b5cf6" fill-opacity=".15" />
+    <text x="170" y="317" font-size="10" text-anchor="middle" fill="#edf2fa">Specialists</text>
+    <rect x="232" y="302" width="84" height="24" rx="4" fill="#8b5cf6" fill-opacity=".15" />
+    <text x="274" y="317" font-size="10" text-anchor="middle" fill="#edf2fa">Reviewer</text>
+    <text x="170" y="339" font-size="9" text-anchor="middle" fill="#edf2fa">Memory · Tools · RAG · Human Approval</text>
+    <path d="M170 346V361" stroke="#edf2fa" opacity=".5" />
+    <rect x="15" y="361" width="310" height="46" rx="7" fill="#0d9488" fill-opacity=".10" stroke="#0d9488" />
+    <text x="170" y="378" font-size="12" font-weight="600" text-anchor="middle" fill="#edf2fa">LiteLLM + Intelligent Router</text>
+    <text x="170" y="394" font-size="9" text-anchor="middle" fill="#edf2fa">Failover · Context · Cost · Privacy Policy</text>
+    <path d="M170 407V415M88 415H252M88 415V425M252 415V425" stroke="#edf2fa" opacity=".5" fill="none" />
+    <rect x="15" y="425" width="147" height="68" rx="7" fill="#3b82f6" fill-opacity=".08" stroke="#3b82f6" />
+    <text x="88" y="441" font-size="11" font-weight="600" text-anchor="middle" fill="#edf2fa">Cloud AI</text>
+    <text x="88" y="455" font-size="9" text-anchor="middle" fill="#edf2fa">OpenAI · Anthropic</text>
+    <text x="88" y="468" font-size="9" text-anchor="middle" fill="#edf2fa">Gemini · DeepSeek</text>
+    <text x="88" y="481" font-size="9" text-anchor="middle" fill="#edf2fa">Azure · Bedrock · Qwen</text>
+    <rect x="178" y="425" width="147" height="68" rx="7" fill="#0d9488" fill-opacity=".08" stroke="#0d9488" />
+    <text x="252" y="441" font-size="11" font-weight="600" text-anchor="middle" fill="#edf2fa">Private AI</text>
+    <text x="252" y="455" font-size="9" text-anchor="middle" fill="#edf2fa">Ollama · vLLM</text>
+    <text x="252" y="468" font-size="9" text-anchor="middle" fill="#edf2fa">llama.cpp</text>
+    <text x="252" y="481" font-size="9" text-anchor="middle" fill="#edf2fa">Local GPU Infrastructure</text>
+    <rect x="15" y="508" width="310" height="64" rx="7" stroke="#64748b" fill="#64748b" fill-opacity=".07" stroke-dasharray="4 3" />
+    <text x="170" y="524" font-size="10" font-weight="600" text-anchor="middle" fill="#edf2fa">Shared Infrastructure</text>
+    <rect x="23" y="532" width="71" height="15" rx="3" fill="#64748b" fill-opacity=".12" />
+    <text x="58.5" y="542" font-size="8" text-anchor="middle" fill="#edf2fa">PostgreSQL</text>
+    <rect x="98" y="532" width="71" height="15" rx="3" fill="#64748b" fill-opacity=".12" />
+    <text x="133.5" y="542" font-size="8" text-anchor="middle" fill="#edf2fa">Redis</text>
+    <rect x="173" y="532" width="71" height="15" rx="3" fill="#64748b" fill-opacity=".12" />
+    <text x="208.5" y="542" font-size="8" text-anchor="middle" fill="#edf2fa">Qdrant</text>
+    <rect x="248" y="532" width="71" height="15" rx="3" fill="#64748b" fill-opacity=".12" />
+    <text x="283.5" y="542" font-size="8" text-anchor="middle" fill="#edf2fa">S3 Storage</text>
+    <rect x="23" y="550" width="71" height="15" rx="3" fill="#64748b" fill-opacity=".12" />
+    <text x="58.5" y="560" font-size="8" text-anchor="middle" fill="#edf2fa">Prometheus</text>
+    <rect x="98" y="550" width="71" height="15" rx="3" fill="#64748b" fill-opacity=".12" />
+    <text x="133.5" y="560" font-size="8" text-anchor="middle" fill="#edf2fa">Grafana</text>
+    <rect x="173" y="550" width="71" height="15" rx="3" fill="#64748b" fill-opacity=".12" />
+    <text x="208.5" y="560" font-size="8" text-anchor="middle" fill="#edf2fa">Loki</text>
+    <rect x="248" y="550" width="71" height="15" rx="3" fill="#64748b" fill-opacity=".12" />
+    <text x="283.5" y="560" font-size="8" text-anchor="middle" fill="#edf2fa">OpenTelemetry</text>
   </g>
 </svg>
