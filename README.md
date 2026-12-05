@@ -9,10 +9,10 @@
 ## Architecture at a glance
 
 <p align="center">
-  <img src="docs/architecture/assets/aether-target-architecture.svg" width="900" alt="Verified mock path and planned Agent path through the job queue, LangGraph, and model routing">
+  <img src="docs/architecture/assets/aether-target-architecture.svg" width="570" alt="Aether target architecture from the enterprise console to cloud and private AI">
 </p>
 
-*Solid lines show the verified diagnostic. Dashed lines show the planned Agent workflow and model providers. See the [architecture guide](docs/architecture/overview.md#what-runs-today) for the current deployment.*
+*Target architecture. See the [architecture guide](docs/architecture/overview.md#what-runs-today) for the services running today.*
 
 1. **Entry and identity.** Nginx routes the Next.js web interface and API traffic. Keycloak provides the identity service. The API verifies access tokens today. Browser sign-in and tenant permissions are in progress.
 2. **Application and execution.** FastAPI owns application APIs and will enforce task and tenant policy. In the target design, Celery workers receive jobs through Redis and LangGraph runs Agent steps with checkpoints. PostgreSQL will hold durable task state.
