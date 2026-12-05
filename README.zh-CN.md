@@ -12,7 +12,7 @@
   <img src="docs/architecture/assets/aether-target-architecture.svg" width="900" alt="Aether 架构：已验证的模拟调用，以及计划中的任务排队、Agent 执行和模型选择">
 </p>
 
-*实线是已验证的诊断链路。虚线将计划中的 Agent 执行展开为任务排队、工作流执行和模型选择。当前部署细节见[架构指南](docs/architecture/overview.zh-CN.md#当前运行架构)。*
+*实线是已验证的诊断链路。虚线表示计划中的 Agent 工作流和模型接入。当前部署细节见[架构指南](docs/architecture/overview.zh-CN.md#当前运行架构)。*
 
 1. **入口与身份。** Nginx 转发 Next.js 网页和 API 请求。Keycloak 提供身份服务。API 已能校验访问令牌，浏览器登录和租户权限仍在开发中。
 2. **应用与任务执行。** FastAPI 提供应用接口，未来会执行任务和租户策略。目标架构中，Celery Worker 通过 Redis 接收任务，LangGraph 执行 Agent 步骤并保存检查点，PostgreSQL 持久化任务状态。

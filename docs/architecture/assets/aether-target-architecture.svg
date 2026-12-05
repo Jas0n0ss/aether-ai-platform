@@ -31,7 +31,7 @@
     </g>
     <g fill="none" stroke="#bbabf5" stroke-width="2.3" stroke-dasharray="5 5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-planned)">
       <path d="M480 307h230v24"/>
-      <path d="M710 428v18H493v22"/>
+      <path d="M710 422v24H493v22"/>
       <path d="M480 539v39"/>
       <path d="M480 556h300v22"/>
     </g>
@@ -46,7 +46,7 @@
       <rect x="48" y="579" width="264" height="102" rx="14"/>
     </g>
     <g fill="#25213b" stroke="#ab95ed" stroke-width="1.5" stroke-dasharray="6 4">
-      <rect x="508" y="332" width="404" height="96" rx="14"/>
+      <rect x="508" y="332" width="404" height="90" rx="14"/>
       <rect x="348" y="579" width="264" height="102" rx="14"/>
       <rect x="648" y="579" width="264" height="102" rx="14"/>
     </g>
@@ -55,7 +55,7 @@
       <text x="480" y="155">Browser or API client</text>
       <text x="480" y="248">Aether API · FastAPI</text>
       <text x="250" y="374">Fixed diagnostic request</text>
-      <text x="710" y="356">Agent execution</text>
+      <text x="710" y="363">Agent execution</text>
       <text x="480" y="499">LiteLLM Proxy</text>
       <text x="180" y="612">Local mock provider</text>
       <text x="480" y="612">Cloud models</text>
@@ -65,9 +65,8 @@
       <text x="480" y="179">Nginx entry · Next.js web interface</text>
       <text x="480" y="272">Request validation · API token verification</text>
       <text x="250" y="400">Test the gateway without an API key</text>
-      <text x="710" y="377">1. Queue work · Redis + Celery</text>
-      <text x="710" y="396">2. Run roles and save checkpoints · LangGraph</text>
-      <text x="710" y="415">3. Check policy and select a model · Aether</text>
+      <text x="710" y="387">Redis + Celery · LangGraph</text>
+      <text x="710" y="408">Agent roles · checkpoints · routing policy</text>
       <text x="480" y="523">One interface for model requests</text>
       <text x="180" y="638">Deterministic response</text>
       <text x="180" y="660">No GPU required</text>
