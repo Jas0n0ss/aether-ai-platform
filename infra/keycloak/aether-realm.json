@@ -1,0 +1,6 @@
+{
+  "realm": "aether",
+  "enabled": true,
+  "registrationAllowed": false,
+  "sslRequired": "external"
+}

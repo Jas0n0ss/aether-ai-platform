@@ -1,0 +1,140 @@
+name: aether
+
+x-backend: &backend
+  image: aether-backend:dev
+  build: ./backend
+
+x-database-env: &database-url
+  AETHER_DATABASE_URL: postgresql+asyncpg://aether:${POSTGRES_PASSWORD:?Run make init}@postgres:5432/aether
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: aether
+      POSTGRES_USER: aether
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run make init}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [data]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -h 127.0.0.1 -U aether -d aether"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7.4-alpine
+    command: [redis-server, --appendonly, "yes"]
+    volumes:
+      - redisdata:/data
+    networks: [data]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  migration:
+    <<: *backend
+    command: [alembic, upgrade, head]
+    environment: *database-url
+    depends_on:
+      postgres: {condition: service_healthy}
+    networks: [data]
+
+  mock-provider:
+    <<: *backend
+    command: [uvicorn, "app.mock_provider:app", --host, 0.0.0.0, --port, "8100", --no-access-log]
+    networks: [models]
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8100/health/live', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  litellm:
+    image: ghcr.io/berriai/litellm-non_root:v1.110.1
+    command: [--config, /app/aether.yaml, --port, "4000"]
+    environment:
+      LITELLM_MASTER_KEY: ${GATEWAY_KEY:?Run make init}
+      LITELLM_LOCAL_MODEL_COST_MAP: "True"
+      LITELLM_LOG: ERROR
+    volumes:
+      - ./infra/litellm/config.yaml:/app/aether.yaml:ro
+    depends_on:
+      mock-provider: {condition: service_healthy}
+    networks: [models]
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:4000/health/readiness', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+
+  api:
+    <<: *backend
+    environment:
+      <<: *database-url
+      AETHER_REDIS_URL: redis://redis:6379
+      AETHER_GATEWAY_URL: http://litellm:4000
+      AETHER_OIDC_ISSUER: http://127.0.0.1:${AETHER_IDENTITY_PORT:-8081}/auth/realms/aether
+      AETHER_OIDC_JWKS_URL: http://keycloak:8080/auth/realms/aether/protocol/openid-connect/certs
+      AETHER_GATEWAY_KEY: ${GATEWAY_KEY:?Run make init}
+    depends_on:
+      migration: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+      litellm: {condition: service_healthy}
+    networks: [edge, data, models, identity]
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health/ready', timeout=5)"]
+      interval: 5s
+      timeout: 6s
+      retries: 15
+
+  frontend:
+    build: ./frontend
+    networks: [edge]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+  nginx:
+    build: ./infra/nginx
+    ports:
+      - "127.0.0.1:${AETHER_PORT:-8080}:8080"
+    depends_on:
+      api: {condition: service_healthy}
+      frontend: {condition: service_healthy}
+    networks: [edge]
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    command: [start-dev, --import-realm, --http-relative-path=/auth]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: aether-admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?Run make init}
+      KC_HEALTH_ENABLED: "true"
+    volumes:
+      - keycloakdata:/opt/keycloak/data
+      - ./infra/keycloak/aether-realm.json:/opt/keycloak/data/import/aether-realm.json:ro
+    ports:
+      - "127.0.0.1:${AETHER_IDENTITY_PORT:-8081}:8080"
+    networks: [identity]
+    healthcheck:
+      test: [CMD-SHELL, "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'HEAD /auth/health/ready HTTP/1.0\r\n\r\n' >&3 && IFS= read -r line <&3 && [[ $$line == *' 200 '* ]]"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+networks:
+  edge:
+  data: {internal: true}
+  models: {internal: true}
+  identity:
+
+volumes:
+  pgdata:
+  redisdata:
+  keycloakdata:

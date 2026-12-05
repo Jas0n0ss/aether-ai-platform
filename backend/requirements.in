@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pydantic
+pydantic-settings
+sqlalchemy[asyncio]>=2,<3
+asyncpg
+alembic
+redis
+httpx
+PyJWT[crypto]>=2,<3

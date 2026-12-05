@@ -1,0 +1,32 @@
+name: Foundation CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Backend lint, types and unit tests
+        run: |
+          docker run --rm -v "$PWD/backend:/work" -w /work python:3.12-slim sh -ec '
+            pip install --require-hashes -r requirements.txt -r requirements-dev.txt
+            ruff check .
+            mypy app migrations tests
+            pytest
+          '
+      - name: Start development stack
+        run: |
+          make init
+          make config
+          make up
+      - name: Smoke and migration checks
+        run: make smoke PYTHON=python3
+      - name: Stop development stack
+        if: always()
+        run: |
+          if [ -f .env ]; then make down; fi
