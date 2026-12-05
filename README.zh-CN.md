@@ -9,10 +9,10 @@
 ## 一图看懂架构
 
 <p align="center">
-  <img src="docs/architecture/assets/aether-target-architecture.svg" width="900" alt="Aether 架构：已验证的 FastAPI、LiteLLM 与模拟模型链路，以及计划中的 LangGraph、云端与本地模型链路">
+  <img src="docs/architecture/assets/aether-target-architecture.zh-CN.svg" width="900" alt="Aether 数据流：已验证的模拟请求和响应，以及从任务提交、鉴权、排队、调用模型到保存结果并返回网页的规划流程">
 </p>
 
-*实线是已验证的本地诊断链路，虚线是计划中的 Agent 调度与模型调用链路。当前部署细节见[架构指南](docs/architecture/overview.zh-CN.md#当前运行架构)。*
+*上方是已验证的本地诊断来回链路。下方按编号展示计划中的任务流程，右侧解释各步涉及的数据存储、访问边界和结果回传。当前部署细节见[架构指南](docs/architecture/overview.zh-CN.md#当前运行架构)。*
 
 1. **入口与身份。** Nginx 转发 Next.js 网页和 API 请求。Keycloak 提供身份服务。API 已能校验访问令牌，浏览器登录和租户权限仍在开发中。
 2. **应用与任务执行。** FastAPI 提供应用接口，未来会执行任务和租户策略。目标架构中，Celery Worker 通过 Redis 接收任务，LangGraph 执行 Agent 步骤并保存检查点，PostgreSQL 持久化任务状态。

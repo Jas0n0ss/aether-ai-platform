@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1218" viewBox="0 0 1120 1218" xml:lang="zh-CN" role="img" aria-labelledby="title desc">
+  <title id="title">Aether 的数据怎么走</title>
+  <desc id="desc">从浏览器提交任务，到调用模型并保存结果. 本地诊断 · 无需供应商 API Key 或 GPU. 换成另一个符合条件的模型，沿用原 Agent ID、角色版本、输入和检查点。 如果没有合适的模型，记录失败并向用户说明原因。</desc>
+  <defs>
+    <marker id="live-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 1 8 5 2 9" fill="none" stroke="#69ded0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="plan-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 1 8 5 2 9" fill="none" stroke="#c3afff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, -apple-system, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="1120" height="1218" rx="23" fill="#101724"/>
+    <text x="44" y="65" font-size="41" fill="#f7f9ff" font-weight="720" text-anchor="start">Aether 的数据怎么走</text>
+    <text x="45" y="100" font-size="23" fill="#afbed3" font-weight="400" text-anchor="start">从浏览器提交任务，到调用模型并保存结果</text>
+    <rect x="44" y="123" width="1032" height="188" rx="14" fill="#14262d" stroke="#3e8d88" stroke-width="1.4"/>
+    <text x="65" y="155" font-size="23" fill="#69ded0" font-weight="700" text-anchor="start">今天已验证</text>
+    <text x="1052" y="155" font-size="19" fill="#b9d0d4" font-weight="400" text-anchor="end">本地诊断 · 无需供应商 API Key 或 GPU</text>
+    <rect x="65" y="178" width="231" height="66" rx="9" fill="#19333a" stroke="#40636b" stroke-width="1.4"/>
+    <text x="180.5" y="205" font-size="21" fill="#f7f9ff" font-weight="650" text-anchor="middle">浏览器</text>
+    <text x="180.5" y="230" font-size="17" fill="#c6dbdf" font-weight="400" text-anchor="middle">点击运行模拟请求</text>
+    <path d="M297 211h16" fill="none" stroke="#69ded0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#live-arrow)"/>
+    <rect x="314" y="178" width="231" height="66" rx="9" fill="#19333a" stroke="#40636b" stroke-width="1.4"/>
+    <text x="429.5" y="205" font-size="21" fill="#f7f9ff" font-weight="650" text-anchor="middle">FastAPI</text>
+    <text x="429.5" y="230" font-size="17" fill="#c6dbdf" font-weight="400" text-anchor="middle">生成固定测试消息</text>
+    <path d="M546 211h16" fill="none" stroke="#69ded0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#live-arrow)"/>
+    <rect x="563" y="178" width="231" height="66" rx="9" fill="#19333a" stroke="#40636b" stroke-width="1.4"/>
+    <text x="678.5" y="205" font-size="21" fill="#f7f9ff" font-weight="650" text-anchor="middle">LiteLLM Proxy</text>
+    <text x="678.5" y="230" font-size="17" fill="#c6dbdf" font-weight="400" text-anchor="middle">转发模型调用</text>
+    <path d="M795 211h16" fill="none" stroke="#69ded0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#live-arrow)"/>
+    <rect x="812" y="178" width="231" height="66" rx="9" fill="#19333a" stroke="#40636b" stroke-width="1.4"/>
+    <text x="927.5" y="205" font-size="21" fill="#f7f9ff" font-weight="650" text-anchor="middle">本地模拟模型</text>
+    <text x="927.5" y="230" font-size="17" fill="#c6dbdf" font-weight="400" text-anchor="middle">返回固定结果</text>
+    <path d="M927 245v20H181v-19" fill="none" stroke="#69ded0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#live-arrow)"/>
+    <text x="554" y="293" font-size="18" fill="#c6dbdf" font-weight="400" text-anchor="middle">HTTP 响应经模型网关和 API 返回浏览器</text>
+    <text x="44" y="360" font-size="28" fill="#c3afff" font-weight="700" text-anchor="start">规划中的任务流程</text>
+    <text x="1076" y="358" font-size="20" fill="#b6c3d9" font-weight="400" text-anchor="end">示例 · 请审阅 Agent 检查一份草稿</text>
+    <rect x="44" y="381" width="642" height="101" rx="14" fill="#202139" stroke="#6e6298" stroke-width="1.4"/>
+    <rect x="733" y="381" width="343" height="101" rx="14" fill="#192436" stroke="#465a75" stroke-width="1.4"/>
+    <rect x="60" y="396" width="33" height="33" rx="9" fill="#524374"/>
+    <text x="76.5" y="420" font-size="21" fill="#f7f9ff" font-weight="700" text-anchor="middle">1</text>
+    <text x="110" y="414" font-size="24" fill="#f7f9ff" font-weight="700" text-anchor="start">提交任务</text>
+    <text x="110" y="442" font-size="19.5" fill="#d5dfef" font-weight="400" text-anchor="start">Next.js → Nginx → FastAPI</text>
+    <text x="110" y="466" font-size="19.5" fill="#d5dfef" font-weight="400" text-anchor="start">浏览器发送草稿、所选工作流和访问令牌。</text>
+    <text x="751" y="411" font-size="21" fill="#eff3fc" font-weight="680" text-anchor="start">Keycloak</text>
+    <text x="751" y="439" font-size="16.7" fill="#c0d0e7" font-weight="400" text-anchor="start">提供身份与令牌验签公钥。</text>
+    <text x="751" y="463" font-size="16.7" fill="#c0d0e7" font-weight="400" text-anchor="start">租户成员权限由 Aether 检查。</text>
+    <path d="M700 431h20" fill="none" stroke="#8195b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5"/>
+    <path d="M77 483v34" fill="none" stroke="#c3afff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#plan-arrow)" stroke-dasharray="5 4"/>
+    <text x="110" y="506" font-size="17.5" fill="#cfc2f4" font-weight="580" text-anchor="start">草稿 + 访问令牌</text>
+    <rect x="44" y="518" width="642" height="101" rx="14" fill="#202139" stroke="#6e6298" stroke-width="1.4"/>
+    <rect x="733" y="518" width="343" height="101" rx="14" fill="#192436" stroke="#465a75" stroke-width="1.4"/>
+    <rect x="60" y="533" width="33" height="33" rx="9" fill="#524374"/>
+    <text x="76.5" y="557" font-size="21" fill="#f7f9ff" font-weight="700" text-anchor="middle">2</text>
+    <text x="110" y="551" font-size="24" fill="#f7f9ff" font-weight="700" text-anchor="start">检查权限并排队</text>
+    <text x="110" y="579" font-size="19.5" fill="#d5dfef" font-weight="400" text-anchor="start">FastAPI 校验身份、租户权限和数据策略。</text>
+    <text x="110" y="603" font-size="19.5" fill="#d5dfef" font-weight="400" text-anchor="start">保存任务、将任务 ID 投递到队列，并把 ID 返回浏览器。</text>
+    <text x="751" y="548" font-size="21" fill="#eff3fc" font-weight="680" text-anchor="start">PostgreSQL + Redis</text>
+    <text x="751" y="576" font-size="16.7" fill="#c0d0e7" font-weight="400" text-anchor="start">PostgreSQL 保存任务和检查点。</text>
+    <text x="751" y="600" font-size="16.7" fill="#c0d0e7" font-weight="400" text-anchor="start">Redis 投递含任务 ID 的作业。</text>
+    <path d="M700 568h20" fill="none" stroke="#8195b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5"/>
+    <path d="M77 620v34" fill="none" stroke="#c3afff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#plan-arrow)" stroke-dasharray="5 4"/>
+    <text x="110" y="643" font-size="17.5" fill="#cfc2f4" font-weight="580" text-anchor="start">只投递任务 ID</text>
+    <rect x="44" y="655" width="642" height="101" rx="14" fill="#202139" stroke="#6e6298" stroke-width="1.4"/>
+    <rect x="733" y="655" width="343" height="101" rx="14" fill="#192436" stroke="#465a75" stroke-width="1.4"/>
+    <rect x="60" y="670" width="33" height="33" rx="9" fill="#524374"/>
+    <text x="76.5" y="694" font-size="21" fill="#f7f9ff" font-weight="700" text-anchor="middle">3</text>
+    <text x="110" y="688" font-size="24" fill="#f7f9ff" font-weight="700" text-anchor="start">准备 Agent 步骤</text>
+    <text x="110" y="716" font-size="19.5" fill="#d5dfef" font-weight="400" text-anchor="start">Celery Worker 读取任务状态，LangGraph 选择 Agent。</text>
+    <text x="110" y="740" font-size="19.5" fill="#d5dfef" font-weight="400" text-anchor="start">Aether 加载角色版本、指令和获准使用的上下文。</text>
+    <text x="751" y="685" font-size="21" fill="#eff3fc" font-weight="680" text-anchor="start">知识来源</text>
+    <text x="751" y="713" font-size="16.7" fill="#c0d0e7" font-weight="400" text-anchor="start">对象存储保存原始文档。</text>
+    <text x="751" y="737" font-size="16.7" fill="#c0d0e7" font-weight="400" text-anchor="start">Qdrant 检索获准访问的片段。</text>
+    <path d="M700 705h20" fill="none" stroke="#8195b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5"/>
+    <path d="M77 757v34" fill="none" stroke="#c3afff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#plan-arrow)" stroke-dasharray="5 4"/>
+    <text x="110" y="780" font-size="17.5" fill="#cfc2f4" font-weight="580" text-anchor="start">角色指令 + 选定的上下文</text>
+    <rect x="44" y="792" width="642" height="101" rx="14" fill="#202139" stroke="#6e6298" stroke-width="1.4"/>
+    <rect x="733" y="792" width="343" height="101" rx="14" fill="#192436" stroke="#465a75" stroke-width="1.4"/>
+    <rect x="60" y="807" width="33" height="33" rx="9" fill="#524374"/>
+    <text x="76.5" y="831" font-size="21" fill="#f7f9ff" font-weight="700" text-anchor="middle">4</text>
+    <text x="110" y="825" font-size="24" fill="#f7f9ff" font-weight="700" text-anchor="start">选择并调用模型</text>
+    <text x="110" y="853" font-size="19.5" fill="#d5dfef" font-weight="400" text-anchor="start">路由检查数据策略、模型能力、上下文窗口和预算。</text>
+    <text x="110" y="877" font-size="19.5" fill="#d5dfef" font-weight="400" text-anchor="start">LiteLLM 将获准发送的提示词交给符合条件的模型。</text>
+    <text x="751" y="822" font-size="21" fill="#eff3fc" font-weight="680" text-anchor="start">模型调用边界</text>
+    <text x="751" y="850" font-size="16.7" fill="#c0d0e7" font-weight="400" text-anchor="start">数据策略允许时才发送到云端。</text>
+    <text x="751" y="874" font-size="16.7" fill="#c0d0e7" font-weight="400" text-anchor="start">符合要求的本地模型可处理私有数据。</text>
+    <path d="M700 842h20" fill="none" stroke="#8195b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5"/>
+    <path d="M77 894v34" fill="none" stroke="#c3afff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#plan-arrow)" stroke-dasharray="5 4"/>
+    <text x="110" y="917" font-size="17.5" fill="#cfc2f4" font-weight="580" text-anchor="start">模型响应 + 用量</text>
+    <rect x="44" y="929" width="642" height="101" rx="14" fill="#202139" stroke="#6e6298" stroke-width="1.4"/>
+    <rect x="733" y="929" width="343" height="101" rx="14" fill="#192436" stroke="#465a75" stroke-width="1.4"/>
+    <rect x="60" y="944" width="33" height="33" rx="9" fill="#524374"/>
+    <text x="76.5" y="968" font-size="21" fill="#f7f9ff" font-weight="700" text-anchor="middle">5</text>
+    <text x="110" y="962" font-size="24" fill="#f7f9ff" font-weight="700" text-anchor="start">校验并保存结果</text>
+    <text x="110" y="990" font-size="19.5" fill="#d5dfef" font-weight="400" text-anchor="start">按 Agent 要求的格式校验模型输出。</text>
+    <text x="110" y="1014" font-size="19.5" fill="#d5dfef" font-weight="400" text-anchor="start">将结果、执行事件和用量保存到 PostgreSQL。</text>
+    <text x="751" y="959" font-size="21" fill="#eff3fc" font-weight="680" text-anchor="start">回到浏览器</text>
+    <text x="751" y="987" font-size="16.7" fill="#c0d0e7" font-weight="400" text-anchor="start">通过任务 ID 订阅进度（SSE）。</text>
+    <text x="751" y="1011" font-size="16.7" fill="#c0d0e7" font-weight="400" text-anchor="start">通过 API 获取已保存的最终结果。</text>
+    <path d="M700 979h20" fill="none" stroke="#8195b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5"/>
+    <rect x="44" y="1062" width="1032" height="113" rx="14" fill="#26213a" stroke="#6e6298" stroke-width="1.4"/>
+    <text x="65" y="1095" font-size="23" fill="#c3afff" font-weight="700" text-anchor="start">供应商限流怎么办</text>
+    <text x="65" y="1125" font-size="21" fill="#eef0f9" font-weight="400" text-anchor="start">换成另一个符合条件的模型，沿用原 Agent ID、角色版本、输入和检查点。</text>
+    <text x="65" y="1153" font-size="19" fill="#c7cbe1" font-weight="400" text-anchor="start">如果没有合适的模型，记录失败并向用户说明原因。</text>
+  </g>
+</svg>
