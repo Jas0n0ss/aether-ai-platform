@@ -1,71 +1,88 @@
-<svg xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif" font-weight="400" fill="#edf2fa" viewBox="0 0 340 580" width="510" height="870" role="img" aria-labelledby="architecture-title architecture-description">
-  <title id="architecture-title">Aether AI Platform target architecture</title>
-  <desc id="architecture-description">A web console and identity gateway lead to the control plane, durable workers, LangGraph agents, model routing through LiteLLM, and cloud or private models. Shared storage and observability support these layers.</desc>
-  <rect width="340" height="580" rx="10" fill="#101722" />
-  <rect x="45" y="8" width="250" height="38" rx="7" fill="#64748b" fill-opacity=".14" stroke="#64748b" />
-  <text x="170" y="24" font-size="11" font-weight="600" fill="#edf2fa" text-anchor="middle">Users / Applications / API Clients</text>
-  <text x="170" y="37" font-size="9" fill="#edf2fa" text-anchor="middle">Next.js Enterprise Console</text>
-  <path d="M170 46V61" stroke="#edf2fa" opacity=".5" />
-  <rect x="45" y="61" width="250" height="38" rx="7" fill="#64748b" fill-opacity=".14" stroke="#64748b" />
-  <text x="170" y="77" font-size="11" font-weight="600" text-anchor="middle" fill="#edf2fa">Nginx + Keycloak</text>
-  <text x="170" y="90" font-size="9" text-anchor="middle" fill="#edf2fa">Gateway · SSO · RBAC</text>
-  <path d="M170 99V114" stroke="#edf2fa" opacity=".5" />
-  <rect x="15" y="114" width="310" height="61" rx="7" fill="#3b82f6" fill-opacity=".10" stroke="#3b82f6" />
-  <text x="170" y="132" font-size="12" font-weight="600" text-anchor="middle" fill="#edf2fa">Aether Control Plane</text>
-  <rect x="24" y="142" width="94" height="23" rx="4" fill="#3b82f6" fill-opacity=".12" />
-  <text x="71" y="157" font-size="9" text-anchor="middle" fill="#edf2fa">Agent Registry</text>
-  <rect x="123" y="142" width="94" height="23" rx="4" fill="#3b82f6" fill-opacity=".12" />
-  <text x="170" y="157" font-size="9" text-anchor="middle" fill="#edf2fa">Model Registry</text>
-  <rect x="222" y="142" width="94" height="23" rx="4" fill="#3b82f6" fill-opacity=".12" />
-  <text x="269" y="157" font-size="9" text-anchor="middle" fill="#edf2fa">Policy Engine</text>
-  <path d="M170 175V190" stroke="#edf2fa" opacity=".5" />
-  <rect x="45" y="190" width="250" height="35" rx="7" fill="#64748b" fill-opacity=".12" stroke="#64748b" />
-  <text x="170" y="204" font-size="11" font-weight="600" text-anchor="middle" fill="#edf2fa">Durable Queue + Workers</text>
-  <text x="170" y="217" font-size="9" text-anchor="middle" fill="#edf2fa">Async Tasks · Checkpoints · Events</text>
-  <path d="M170 225V240" stroke="#edf2fa" opacity=".5" />
-  <rect x="15" y="240" width="310" height="106" rx="7" fill="#8b5cf6" fill-opacity=".09" stroke="#8b5cf6" />
-  <text x="170" y="257" font-size="12" font-weight="600" text-anchor="middle" fill="#edf2fa">LangGraph Agent Runtime</text>
-  <rect x="110" y="266" width="120" height="22" rx="4" fill="#8b5cf6" fill-opacity=".18" />
-  <text x="170" y="280" font-size="10" text-anchor="middle" fill="#edf2fa">Supervisor Agent</text>
-  <path d="M170 288V295M66 295H274M66 295V302M170 295V302M274 295V302" stroke="#8b5cf6" fill="none" />
-  <rect x="24" y="302" width="84" height="24" rx="4" fill="#8b5cf6" fill-opacity=".15" />
-  <text x="66" y="317" font-size="10" text-anchor="middle" fill="#edf2fa">Planner</text>
-  <rect x="128" y="302" width="84" height="24" rx="4" fill="#8b5cf6" fill-opacity=".15" />
-  <text x="170" y="317" font-size="10" text-anchor="middle" fill="#edf2fa">Specialists</text>
-  <rect x="232" y="302" width="84" height="24" rx="4" fill="#8b5cf6" fill-opacity=".15" />
-  <text x="274" y="317" font-size="10" text-anchor="middle" fill="#edf2fa">Reviewer</text>
-  <text x="170" y="339" font-size="9" text-anchor="middle" fill="#edf2fa">Memory · Tools · RAG · Human Approval</text>
-  <path d="M170 346V361" stroke="#edf2fa" opacity=".5" />
-  <rect x="15" y="361" width="310" height="46" rx="7" fill="#0d9488" fill-opacity=".10" stroke="#0d9488" />
-  <text x="170" y="378" font-size="12" font-weight="600" text-anchor="middle" fill="#edf2fa">LiteLLM + Intelligent Router</text>
-  <text x="170" y="394" font-size="9" text-anchor="middle" fill="#edf2fa">Failover · Context · Cost · Privacy Policy</text>
-  <path d="M170 407V415M88 415H252M88 415V425M252 415V425" stroke="#edf2fa" opacity=".5" fill="none" />
-  <rect x="15" y="425" width="147" height="68" rx="7" fill="#3b82f6" fill-opacity=".08" stroke="#3b82f6" />
-  <text x="88" y="441" font-size="11" font-weight="600" text-anchor="middle" fill="#edf2fa">Cloud AI</text>
-  <text x="88" y="455" font-size="9" text-anchor="middle" fill="#edf2fa">OpenAI · Anthropic</text>
-  <text x="88" y="468" font-size="9" text-anchor="middle" fill="#edf2fa">Gemini · DeepSeek</text>
-  <text x="88" y="481" font-size="9" text-anchor="middle" fill="#edf2fa">Azure · Bedrock · Qwen</text>
-  <rect x="178" y="425" width="147" height="68" rx="7" fill="#0d9488" fill-opacity=".08" stroke="#0d9488" />
-  <text x="252" y="441" font-size="11" font-weight="600" text-anchor="middle" fill="#edf2fa">Private AI</text>
-  <text x="252" y="455" font-size="9" text-anchor="middle" fill="#edf2fa">Ollama · vLLM</text>
-  <text x="252" y="468" font-size="9" text-anchor="middle" fill="#edf2fa">llama.cpp</text>
-  <text x="252" y="481" font-size="9" text-anchor="middle" fill="#edf2fa">Local GPU Infrastructure</text>
-  <rect x="15" y="508" width="310" height="64" rx="7" stroke="#64748b" fill="#64748b" fill-opacity=".07" stroke-dasharray="4 3" />
-  <text x="170" y="524" font-size="10" font-weight="600" text-anchor="middle" fill="#edf2fa">Shared Infrastructure</text>
-  <rect x="23" y="532" width="71" height="15" rx="3" fill="#64748b" fill-opacity=".12" />
-  <text x="58.5" y="542" font-size="8" text-anchor="middle" fill="#edf2fa">PostgreSQL</text>
-  <rect x="98" y="532" width="71" height="15" rx="3" fill="#64748b" fill-opacity=".12" />
-  <text x="133.5" y="542" font-size="8" text-anchor="middle" fill="#edf2fa">Redis</text>
-  <rect x="173" y="532" width="71" height="15" rx="3" fill="#64748b" fill-opacity=".12" />
-  <text x="208.5" y="542" font-size="8" text-anchor="middle" fill="#edf2fa">Qdrant</text>
-  <rect x="248" y="532" width="71" height="15" rx="3" fill="#64748b" fill-opacity=".12" />
-  <text x="283.5" y="542" font-size="8" text-anchor="middle" fill="#edf2fa">S3 Storage</text>
-  <rect x="23" y="550" width="71" height="15" rx="3" fill="#64748b" fill-opacity=".12" />
-  <text x="58.5" y="560" font-size="8" text-anchor="middle" fill="#edf2fa">Prometheus</text>
-  <rect x="98" y="550" width="71" height="15" rx="3" fill="#64748b" fill-opacity=".12" />
-  <text x="133.5" y="560" font-size="8" text-anchor="middle" fill="#edf2fa">Grafana</text>
-  <rect x="173" y="550" width="71" height="15" rx="3" fill="#64748b" fill-opacity=".12" />
-  <text x="208.5" y="560" font-size="8" text-anchor="middle" fill="#edf2fa">Loki</text>
-  <rect x="248" y="550" width="71" height="15" rx="3" fill="#64748b" fill-opacity=".12" />
-  <text x="283.5" y="560" font-size="8" text-anchor="middle" fill="#edf2fa">OpenTelemetry</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="821" viewBox="0 0 960 821" role="img" aria-labelledby="title description">
+  <title id="title">Aether AI Platform architecture</title>
+  <desc id="description">Solid lines show the verified local diagnostic: browser, Nginx, FastAPI, LiteLLM Proxy, and a mock provider. Dashed lines show the planned Agent execution path through Celery, LangGraph, and routing policy to eligible cloud or private models. PostgreSQL, Redis, and the Keycloak development realm are already provisioned.</desc>
+  <defs>
+    <marker id="arrow-live" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 1 8 5 2 9" fill="none" stroke="#70d7ce" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-planned" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 1 8 5 2 9" fill="none" stroke="#bbabf5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="821" rx="24" fill="#101724"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <text x="46" y="61" fill="#f5f7fd" font-size="34" font-weight="700">Aether AI Platform</text>
+    <text x="48" y="91" fill="#b7c4d8" font-size="18">System architecture and delivery status</text>
+
+    <g font-size="15" fill="#e6ebf5">
+      <path d="M637 56h29" stroke="#70d7ce" stroke-width="2.5"/>
+      <text x="676" y="61">Verified</text>
+      <path d="M763 56h29" stroke="#bbabf5" stroke-width="2.5" stroke-dasharray="5 4"/>
+      <text x="802" y="61">Planned</text>
+    </g>
+    <path d="M48 110H912" stroke="#31415a"/>
+
+    <g fill="none" stroke="#70d7ce" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-live)">
+      <path d="M480 194v25"/>
+      <path d="M480 287v20H250v24"/>
+      <path d="M250 422v24h230v22"/>
+      <path d="M480 539v17H180v22"/>
+    </g>
+    <g fill="none" stroke="#bbabf5" stroke-width="2.3" stroke-dasharray="5 5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-planned)">
+      <path d="M480 307h230v24"/>
+      <path d="M710 422v24H493v22"/>
+      <path d="M480 539v39"/>
+      <path d="M480 556h300v22"/>
+    </g>
+
+    <g fill="#192538" stroke="#536a86" stroke-width="1.35">
+      <rect x="269" y="127" width="422" height="67" rx="13"/>
+      <rect x="269" y="220" width="422" height="67" rx="13"/>
+    </g>
+    <g fill="#132d33" stroke="#56bdb4" stroke-width="1.5">
+      <rect x="48" y="332" width="404" height="90" rx="14"/>
+      <rect x="269" y="469" width="422" height="70" rx="14"/>
+      <rect x="48" y="579" width="264" height="102" rx="14"/>
+    </g>
+    <g fill="#25213b" stroke="#ab95ed" stroke-width="1.5" stroke-dasharray="6 4">
+      <rect x="508" y="332" width="404" height="90" rx="14"/>
+      <rect x="348" y="579" width="264" height="102" rx="14"/>
+      <rect x="648" y="579" width="264" height="102" rx="14"/>
+    </g>
+
+    <g fill="#f6f8ff" font-size="22" font-weight="650" text-anchor="middle">
+      <text x="480" y="155">Browser or API client</text>
+      <text x="480" y="248">Aether API · FastAPI</text>
+      <text x="250" y="374">Fixed diagnostic request</text>
+      <text x="710" y="363">Agent execution</text>
+      <text x="480" y="499">LiteLLM Proxy</text>
+      <text x="180" y="612">Local mock provider</text>
+      <text x="480" y="612">Cloud models</text>
+      <text x="780" y="612">Private inference</text>
+    </g>
+    <g fill="#d1dcef" font-size="16.5" text-anchor="middle">
+      <text x="480" y="179">Nginx entry · Next.js web interface</text>
+      <text x="480" y="272">Request validation · API token verification</text>
+      <text x="250" y="400">Test the gateway without an API key</text>
+      <text x="710" y="387">Redis + Celery · LangGraph</text>
+      <text x="710" y="408">Agent roles · checkpoints · routing policy</text>
+      <text x="480" y="523">One interface for model requests</text>
+      <text x="180" y="638">Deterministic response</text>
+      <text x="180" y="660">No GPU required</text>
+      <text x="480" y="638">Approved providers</text>
+      <text x="480" y="660">OpenAI · Anthropic · Gemini</text>
+      <text x="780" y="638">Approved local models</text>
+      <text x="780" y="660">Ollama · vLLM · llama.cpp</text>
+    </g>
+
+    <rect x="48" y="712" width="864" height="72" rx="14" fill="#192538" stroke="#536a86" stroke-width="1.3"/>
+    <path d="M480 725v46" stroke="#52637c"/>
+    <g font-size="16.5" fill="#dce5f4">
+      <text x="73" y="741" font-weight="650" fill="#a0e5de">Running in local Compose</text>
+      <text x="73" y="765">PostgreSQL · Redis · Keycloak development realm</text>
+      <text x="505" y="741" font-weight="650" fill="#d4c5ff">Planned shared services</text>
+      <text x="505" y="765">Qdrant · object storage · observability</text>
+    </g>
+  </g>
 </svg>
