@@ -1,10 +1,22 @@
-# Aether AI Platform
+<h1 align="center">
+  <img src="docs/architecture/assets/aether-readme-banner.svg" width="1000" alt="Aether AI Platform">
+</h1>
 
-[English](README.md) · [架构指南](docs/architecture/overview.zh-CN.md) · [实施状态](IMPLEMENTATION_STATUS.md)
+<p align="center"><strong>可自行部署的模型网关与多 Agent 调度平台</strong></p>
 
-**Aether 是一套可自行部署的 AI 网关和 Agent 调度平台。** 它的目标是让用户和应用通过一个入口，用云端或本地模型运行不同的专业 Agent。Agent 有自己的角色、指令和权限。Aether 将这些信息和任务状态保存在应用里，因此供应商调用失败时，符合要求的备用模型可以接手同一个步骤。
+<p align="center">
+  <a href="#本地启动">快速启动</a> ·
+  <a href="#一图看懂架构">数据流向</a> ·
+  <a href="docs/architecture/overview.zh-CN.md">架构指南</a> ·
+  <a href="IMPLEMENTATION_STATUS.md">实施状态</a> ·
+  <a href="README.md">English</a>
+</p>
 
-**现在可以体验：** 本地诊断页面会通过 FastAPI 和 LiteLLM Proxy 向一个固定返回结果的模拟供应商发送请求，无需 GPU 或付费 API Key。真实模型路由、Agent 工作流和自动回退仍在路线图中。
+> **开发预览。** 本地模拟请求已跑通。Agent 执行与供应商回退仍在规划中。
+
+Aether 让用户和应用通过同一个入口，用云端或本地模型运行不同的专业 Agent。应用保存 Agent 的角色、指令、权限和任务状态。按目标设计，供应商调用失败时，符合要求的备用模型可以接手同一个步骤。
+
+**现在可以体验：** 通过 FastAPI 和 LiteLLM Proxy 向本地模拟供应商发出固定请求，无需 GPU 或付费 API Key。
 
 ## 一图看懂架构
 

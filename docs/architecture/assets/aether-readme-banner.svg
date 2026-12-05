@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="236" viewBox="0 0 1120 236" role="img" aria-labelledby="title">
+  <title id="title">Aether AI Platform</title>
+  <defs>
+    <linearGradient id="background" x2="100%" y2="100%">
+      <stop stop-color="#101724"/>
+      <stop offset="1" stop-color="#202340"/>
+    </linearGradient>
+    <linearGradient id="route" x2="100%" y2="100%">
+      <stop stop-color="#69ded0"/>
+      <stop offset="1" stop-color="#c3afff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1120" height="236" rx="23" fill="url(#background)"/>
+  <g fill="none" stroke="#8fa4d2" stroke-opacity=".15" stroke-width="1">
+    <path d="M648 0v236M728 0v236M808 0v236M888 0v236M968 0v236M1048 0v236"/>
+    <path d="M590 46h530M590 94h530M590 142h530M590 190h530"/>
+  </g>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <text x="55" y="105" fill="#f5f7ff" font-size="63" font-weight="730">Aether</text>
+    <text x="59" y="153" fill="#b8c7de" font-size="31" font-weight="580" letter-spacing="3">AI PLATFORM</text>
+  </g>
+  <g fill="none" stroke="url(#route)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M674 118H805M873 118H930Q946 118 946 102V76Q946 60 962 60H1009"/>
+    <path d="M873 118H930Q946 118 946 134V160Q946 176 962 176H1009"/>
+    <path d="M805 118 839 84 873 118 839 152Z" fill="#212d45"/>
+    <path d="m831 118 8-8 8 8-8 8Z" fill="#c2e4ef" stroke="none"/>
+    <circle cx="674" cy="118" r="7" fill="#17313d" stroke="#69ded0"/>
+    <circle cx="1009" cy="60" r="7" fill="#242644" stroke="#c3afff"/>
+    <circle cx="1009" cy="176" r="7" fill="#242644" stroke="#c3afff"/>
+  </g>
+</svg>

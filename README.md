@@ -1,10 +1,22 @@
-# Aether AI Platform
+<h1 align="center">
+  <img src="docs/architecture/assets/aether-readme-banner.svg" width="1000" alt="Aether AI Platform">
+</h1>
 
-[简体中文](README.zh-CN.md) · [Architecture guide](docs/architecture/overview.md) · [Implementation status](IMPLEMENTATION_STATUS.md)
+<p align="center"><strong>Self-hosted model gateway and Agent orchestration</strong></p>
 
-**Aether is a self-hosted AI gateway and Agent orchestration platform.** Its goal is to give people and applications one entry point for running specialized Agents with cloud or local models. An Agent has a role, instructions, and permissions. Aether's design keeps those properties and the task state in the application, so a compatible model can continue the same step after a provider failure.
+<p align="center">
+  <a href="#start-locally">Quick start</a> ·
+  <a href="#architecture-at-a-glance">Data flow</a> ·
+  <a href="docs/architecture/overview.md">Architecture guide</a> ·
+  <a href="IMPLEMENTATION_STATUS.md">Implementation status</a> ·
+  <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-**Try it today:** the local diagnostics page sends a request through FastAPI and LiteLLM Proxy to a deterministic mock provider. It needs no GPU or paid API key. Real model routing, Agent workflows, and automatic failover are still on the roadmap.
+> **Development preview.** The local mock request works end to end. Agent execution and provider failover are planned.
+
+Aether aims to give people and applications one entry point for running specialized Agents with cloud or local models. Each Agent has a role, instructions, and permissions. Aether’s design keeps those properties and the task state in the application so a compatible model can resume the same step after a provider failure.
+
+**Try it today:** send a fixed request through FastAPI and LiteLLM Proxy to a local mock provider. The diagnostic needs no GPU or paid API key.
 
 ## Architecture at a glance
 
