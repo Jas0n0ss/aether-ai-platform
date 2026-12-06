@@ -1,13 +1,20 @@
 "use client";
 
 import Keycloak from "keycloak-js";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+
+import { WorkspacePanel } from "./workspace";
 
 type Session = { client: Keycloak; ready: Promise<boolean> };
 
-export function IdentityPanel({ identityUrl }: { identityUrl: string }) {
+export function IdentityPanel({ identityUrl, ollamaEnabled }: {
+  identityUrl: string;
+  ollamaEnabled: boolean;
+}) {
   const session = useRef<Session | null>(null);
   const [state, setState] = useState<"loading" | "signed-out" | "signed-in" | "error">("loading");
+
+  const [subject, setSubject] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -31,7 +38,11 @@ export function IdentityPanel({ identityUrl }: { identityUrl: string }) {
         cache: "no-store",
       });
       if (!response.ok) throw new Error("Identity verification failed");
-      if (active) setState("signed-in");
+      const identity: { subject: string } = await response.json();
+      if (active) {
+        setSubject(identity.subject);
+        setState("signed-in");
+      }
     }
 
     void verifySession().catch(() => {
@@ -49,6 +60,16 @@ export function IdentityPanel({ identityUrl }: { identityUrl: string }) {
     };
   }, [identityUrl]);
 
+  const request = useCallback(async (path: string, options?: RequestInit) => {
+    const client = session.current?.client;
+    if (!client?.authenticated) throw new Error("Sign in required");
+    await client.updateToken(30);
+    if (!client.token) throw new Error("Sign in required");
+    const headers = new Headers(options?.headers);
+    headers.set("Authorization", `Bearer ${client.token}`);
+    return fetch(path, { ...options, headers, cache: "no-store" });
+  }, []);
+
   async function changeSession() {
     const client = session.current?.client;
     if (!client) return;
@@ -62,6 +83,7 @@ export function IdentityPanel({ identityUrl }: { identityUrl: string }) {
   }
 
   return (
+    <>
     <section className="mb-5 flex items-center justify-between gap-4 rounded-xl border border-slate-200 p-4 dark:border-slate-800">
       <p role="status" className="text-sm">
         {state === "signed-in" ? "Signed in" :
@@ -75,5 +97,9 @@ export function IdentityPanel({ identityUrl }: { identityUrl: string }) {
         </button>
       )}
     </section>
+    {state === "signed-in" && (
+      <WorkspacePanel request={request} subject={subject} ollamaEnabled={ollamaEnabled} />
+    )}
+    </>
   );
 }

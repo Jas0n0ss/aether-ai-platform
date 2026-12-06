@@ -15,7 +15,7 @@ The assessment host is Darwin ARM64 with 11 logical CPUs, 18 GiB RAM, and 21 GiB
 | 2 | Keycloak OIDC/PKCE, JWT validation, tenant/project membership, restricted DB role, RLS, audit | Login, authorization and cross-tenant tests |
 | 3 | Registry, eligible model routing, context preflight, failover, Ollama | Deterministic recovery, overflow and privacy tests |
 | 4 | Agent versions, validated LangGraph workflows, supervisor | Dynamic definitions, persisted sequential/parallel/conditional execution |
-| 5 | Celery/Redis workers, PostgreSQL task state, SSE, checkpoints, cancellation, approvals | Recovery and replay boundaries verified |
+| 5 | PostgreSQL-backed background worker, task state, SSE, checkpoints, cancellation, approvals | Recovery and replay boundaries verified |
 | 6 | Object storage, Qdrant, RAG and policy-controlled tools | Authorized ingestion, retrieval and tool tests |
 | 7 | Management console | Main views pass browser tests over real APIs |
 | 8 | Usage, budgets and observability stack | Verified accounting and live telemetry |

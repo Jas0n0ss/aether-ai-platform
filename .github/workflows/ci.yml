@@ -26,6 +26,30 @@ jobs:
           make up
       - name: Smoke and migration checks
         run: make smoke PYTHON=python3
+      - name: Verify PostgreSQL isolation with two identities
+        run: |
+          export AETHER_TEST_OWNER_URL="postgresql+asyncpg://aether:$(sed -n 's/^POSTGRES_PASSWORD=//p' .env)@postgres:5432/aether"
+          export AETHER_TEST_WORKER_URL="postgresql+asyncpg://aether_worker:$(sed -n 's/^AETHER_WORKER_DB_PASSWORD=//p' .env)@postgres:5432/aether"
+          docker compose --env-file .env exec -T -e AETHER_TEST_OWNER_URL -e AETHER_TEST_WORKER_URL api python - < scripts/check_tenant_isolation.py
+      - name: Verify reviewer failover through LiteLLM
+        env:
+          AETHER_MOCK_REVIEW_RATE_LIMIT: "1"
+          AETHER_TEST_FAILOVER: "1"
+        run: |
+          docker compose --env-file .env up -d --wait --no-deps mock-provider
+          export AETHER_TEST_OWNER_URL="postgresql+asyncpg://aether:$(sed -n 's/^POSTGRES_PASSWORD=//p' .env)@postgres:5432/aether"
+          docker compose --env-file .env exec -T -e AETHER_TEST_OWNER_URL -e AETHER_TEST_FAILOVER api python - < scripts/check_tenant_isolation.py
+      - name: Verify temporary and authentication failure routing
+        env:
+          AETHER_TEST_FAILOVER: "1"
+        run: |
+          export AETHER_TEST_OWNER_URL="postgresql+asyncpg://aether:$(sed -n 's/^POSTGRES_PASSWORD=//p' .env)@postgres:5432/aether"
+          for scenario in 503:upstream_unavailable timeout:timeout 401:authentication; do
+            export AETHER_MOCK_REVIEW_FAILURE="${scenario%:*}"
+            export AETHER_TEST_FAILOVER_REASON="${scenario#*:}"
+            docker compose --env-file .env up -d --wait --no-deps mock-provider
+            docker compose --env-file .env exec -T -e AETHER_TEST_OWNER_URL -e AETHER_TEST_FAILOVER -e AETHER_TEST_FAILOVER_REASON api python - < scripts/check_tenant_isolation.py
+          done
       - name: Stop development stack
         if: always()
         run: |

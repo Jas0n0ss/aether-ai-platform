@@ -13,3 +13,5 @@ class Settings(BaseSettings):
     oidc_issuer: AnyHttpUrl | None = None
     oidc_jwks_url: AnyHttpUrl | None = None
     oidc_audience: str = "aether-api"
+
+    ollama_model: str | None = None

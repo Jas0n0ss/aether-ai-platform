@@ -5,6 +5,11 @@ model_list:
       api_base: http://mock-provider:8100/v1
       # The OpenAI adapter requires a value. The isolated mock does not authenticate.
       api_key: local-mock
+  - model_name: aether-mock-backup
+    litellm_params:
+      model: openai/aether-mock-backup
+      api_base: http://mock-provider:8100/v1
+      api_key: local-mock
 
 general_settings:
   master_key: os.environ/LITELLM_MASTER_KEY

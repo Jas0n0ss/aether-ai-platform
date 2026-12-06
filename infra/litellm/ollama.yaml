@@ -1,0 +1,24 @@
+model_list:
+  - model_name: aether-mock
+    litellm_params:
+      model: openai/aether-mock
+      api_base: http://mock-provider:8100/v1
+      api_key: local-mock
+  - model_name: aether-mock-backup
+    litellm_params:
+      model: openai/aether-mock-backup
+      api_base: http://mock-provider:8100/v1
+      api_key: local-mock
+  - model_name: aether-ollama
+    litellm_params:
+      model: os.environ/AETHER_OLLAMA_MODEL
+      api_base: http://ollama-relay:8080
+      timeout: 110
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  disable_spend_logs: true
+
+litellm_settings:
+  request_timeout: 4
+  num_retries: 0

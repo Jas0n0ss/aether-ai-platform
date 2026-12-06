@@ -10,3 +10,10 @@ Read MASTER_PROMPT.md, IMPLEMENTATION_PLAN.md, and IMPLEMENTATION_STATUS.md befo
 - Keep production and development claims distinct. Do not deploy, publish, or remove volumes without authorization.
 
 The Phase 2 API verifies RSA-signed access tokens from the configured issuer and JWKS endpoint. Keep browser sign-in and tenant authorization tracked separately from token verification.
+
+## Task lifecycle and handoff
+
+- Use [tasks.md](tasks.md) as the canonical task ledger. Read it at the start of each development session, inspect Git status and current evidence, and resume the marked task from its recorded checkpoint.
+- Review dependency order, queue layout, and the current development cycle before starting and after each acceptance check. Keep stable IDs. Put blockers and trust boundaries first, then the smallest verifiable product outcome. Define each cycle by its deliverable and acceptance criteria. Record the reason for reordering, splitting, or changing the cycle.
+- In tasks.md record completed and verified work with actual commands and outcomes, implemented work awaiting verification, open architecture gaps, blocked or unfinished items, and planned items. Before any handoff keep one next item with an action, dependencies, and an acceptance check. Update the ledger even when a session is partial or blocked. Sync release evidence in IMPLEMENTATION_STATUS.md and milestone changes in IMPLEMENTATION_PLAN.md.
+- After an item passes, update the ledger and proceed to the next eligible item in the same authorized development session. Record blockers and proceed with independent work. Stop when the queue is empty, the user stops or narrows the work, or no authorized item can proceed. Link tasks.md and name the next item in the handoff.

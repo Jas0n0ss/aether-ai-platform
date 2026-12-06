@@ -2956,7 +2956,7 @@ Do not attempt to generate the entire repository in one response.
 
 Work in manageable implementation phases.
 
-Use repository files as persistent project memory.
+Use tasks.md as the single task ledger. Before each development cycle, confirm the next action against Git status, implementation evidence, and dependencies. Review task order and cycle acceptance criteria at the beginning and after each completed item. Record completed and verified work, implemented items awaiting verification, open architecture gaps, blocked items, and planned work. Update tasks.md before every development handoff with the actual verification results and one concrete next action. After acceptance, sync IMPLEMENTATION_STATUS.md and start the next authorized item immediately. Record blockers and continue independent work. Stop when the queue is empty, the user stops or narrows the work, or no authorized item can proceed.
 
 Before the context window becomes exhausted:
 
@@ -2971,10 +2971,10 @@ When resuming in a new session:
 
 1. Read AGENTS.md.
 2. Read IMPLEMENTATION_PLAN.md.
-3. Read IMPLEMENTATION_STATUS.md.
+3. Read IMPLEMENTATION_STATUS.md and tasks.md.
 4. Inspect Git status.
 5. Review recent changes.
-6. Resume the next incomplete task.
+6. Resume the next item in tasks.md after confirming it matches the current implementation.
 
 Do not regenerate previously completed files unless a verified issue requires modification.
 

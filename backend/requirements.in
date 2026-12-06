@@ -8,3 +8,4 @@ alembic
 redis
 httpx
 PyJWT[crypto]>=2,<3
+langgraph>=1,<2

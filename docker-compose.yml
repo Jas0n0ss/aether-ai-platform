@@ -38,13 +38,19 @@ services:
   migration:
     <<: *backend
     command: [alembic, upgrade, head]
-    environment: *database-url
+    environment:
+      <<: *database-url
+      AETHER_WORKER_DB_PASSWORD: ${AETHER_WORKER_DB_PASSWORD:?Run make init}
+      AETHER_RUNTIME_DB_PASSWORD: ${AETHER_RUNTIME_DB_PASSWORD:?Run make init}
     depends_on:
       postgres: {condition: service_healthy}
     networks: [data]
 
   mock-provider:
     <<: *backend
+    environment:
+      AETHER_MOCK_REVIEW_FAILURE: "${AETHER_MOCK_REVIEW_FAILURE:-}"
+      AETHER_MOCK_REVIEW_RATE_LIMIT: "${AETHER_MOCK_REVIEW_RATE_LIMIT:-0}"
     command: [uvicorn, "app.mock_provider:app", --host, 0.0.0.0, --port, "8100", --no-access-log]
     networks: [models]
     healthcheck:
@@ -74,7 +80,7 @@ services:
   api:
     <<: *backend
     environment:
-      <<: *database-url
+      AETHER_DATABASE_URL: postgresql+asyncpg://aether_runtime:${AETHER_RUNTIME_DB_PASSWORD:?Run make init}@postgres:5432/aether
       AETHER_REDIS_URL: redis://redis:6379
       AETHER_GATEWAY_URL: http://litellm:4000
       AETHER_OIDC_ISSUER: http://127.0.0.1:${AETHER_IDENTITY_PORT:-8081}/auth/realms/aether
@@ -90,6 +96,21 @@ services:
       interval: 5s
       timeout: 6s
       retries: 15
+
+  worker:
+    <<: *backend
+    command: [python, -m, app.worker]
+    restart: unless-stopped
+    stop_grace_period: 180s
+    environment:
+      AETHER_DATABASE_URL: postgresql+asyncpg://aether_worker:${AETHER_WORKER_DB_PASSWORD:?Run make init}@postgres:5432/aether
+      AETHER_REDIS_URL: redis://redis:6379
+      AETHER_GATEWAY_URL: http://litellm:4000
+      AETHER_GATEWAY_KEY: ${GATEWAY_KEY:?Run make init}
+    depends_on:
+      migration: {condition: service_completed_successfully}
+      litellm: {condition: service_healthy}
+    networks: [data, models]
 
   frontend:
     build: ./frontend

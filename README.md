@@ -12,7 +12,7 @@
   <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-> **Development preview.** The local mock request works end to end. Agent execution and provider failover are planned.
+> **Local workspace preview.** Sign in, submit a task, and view the three Agent outputs from mock or real Ollama inference. Jobs run in the background and remain visible after reload. Cloud providers are pending.
 
 Aether aims to give people and applications one entry point for running specialized Agents with cloud or local models. Each Agent has a role, instructions, and permissions. Aether’s design keeps those properties and the task state in the application so a compatible model can resume the same step after a provider failure.
 
@@ -27,7 +27,7 @@ Aether aims to give people and applications one entry point for running speciali
 *Target architecture. See the [architecture guide](docs/architecture/overview.md#what-runs-today) for the services running today.*
 
 1. **Entry and identity.** Nginx routes the Next.js web interface and API traffic. Keycloak provides the identity service. The browser signs in through Keycloak, and FastAPI verifies access tokens. Tenant permissions are in progress.
-2. **Application and execution.** FastAPI owns application APIs and will enforce task and tenant policy. In the target design, Celery workers receive jobs through Redis and LangGraph runs Agent steps with checkpoints. PostgreSQL will hold durable task state.
+2. **Application and execution.** FastAPI accepts tasks and checks tenant access. A background worker claims tasks from PostgreSQL. LangGraph runs the Agent steps and the worker stores each completed role output.
 3. **Model access.** LiteLLM gives the API a common interface to model providers. Aether's planned routing policy chooses eligible deployments by capability, data policy, context, and budget. The current gateway has one configured local mock model.
 4. **Shared services.** PostgreSQL and Redis already run in Compose. Qdrant, S3-compatible storage, and the observability services shown above are planned.
 
@@ -41,12 +41,16 @@ For example, if an approved cloud model rate-limits a Reviewer, the planned rout
 | Model gateway | LiteLLM Proxy, OpenAI-compatible mock | The mock request works end to end. Cloud and local model configuration and failover are planned. |
 | Database and infrastructure | PostgreSQL, SQLAlchemy, Alembic, Redis, Docker Compose, Nginx | Services start locally. Alembic applies migrations and the API checks readiness. |
 | Identity | Keycloak, PyJWT | Development realm is running. Browser login uses Authorization Code with S256 PKCE. Tenant permissions and database isolation are pending. |
-| Agent runtime | LangGraph, Celery, Redis | Agent workflows, workers, checkpoints and streaming events are planned. |
+| Agent runtime | LangGraph, PostgreSQL worker | The local workflow supports queued execution and role-level recovery. Streaming is planned. |
 | Knowledge and operations | Qdrant, S3-compatible storage, Prometheus, Grafana, Loki, OpenTelemetry | Knowledge retrieval, telemetry and production deployment are planned. |
 
 See the [implementation plan](IMPLEMENTATION_PLAN.md) for phase order and the [release acceptance record](IMPLEMENTATION_STATUS.md#release-acceptance) for verification and remaining work.
 
+See the [task ledger](tasks.md) for completed work, verification, remaining gaps, and development cycles.
+
 ## Start locally
+
+**To run real local tasks from the browser**, follow the [personal workspace setup](docs/local-workspace.md). It includes account setup, workspace initialization and Ollama. The commands below start the mock-only stack.
 
 Requires Docker Engine, Docker Compose (plugin or standalone), Make, OpenSSL, and Python 3 for the smoke script. Initial image and dependency downloads need network access.
 
@@ -60,6 +64,10 @@ make smoke PYTHON=python3
 Open [the diagnostics page](http://127.0.0.1:8080/) and select **Run mock request**. The expected result is **Aether mock is ready.** The local [Keycloak development console](http://127.0.0.1:8081/auth/) uses bootstrap user `aether-admin`. `make init` generates the password in the ignored `.env` file. Keep this development configuration bound to loopback.
 
 Use `make status` and `make logs` to inspect services. `make down` stops them and preserves volumes. If you change the default ports in `.env`, set `AETHER_BASE_URL` and `AETHER_IDENTITY_URL` to the matching URLs when running smoke.
+
+Existing development installs should rerun `make init` before `make up` to add the separate database runtime credential. See the [tenant setup and isolation check](docs/tenancy.md).
+
+[Optional Ollama setup](docs/ollama.md) connects the internal gateway to an installed host model.
 
 ## Repository guide
 

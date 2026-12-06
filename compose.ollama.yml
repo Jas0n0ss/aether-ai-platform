@@ -1,0 +1,31 @@
+# Explicit development override for a host-native Ollama instance.
+services:
+  frontend:
+    environment:
+      AETHER_WEB_OLLAMA: "1"
+
+  api:
+    environment:
+      AETHER_OLLAMA_MODEL: "${AETHER_OLLAMA_MODEL:?Set an installed model with the ollama_chat/ prefix}"
+
+  worker:
+    environment:
+      AETHER_OLLAMA_MODEL: "${AETHER_OLLAMA_MODEL:?Set an installed model with the ollama_chat/ prefix}"
+
+  litellm:
+    command: [--config, /app/ollama.yaml, --port, "4000"]
+    environment:
+      AETHER_OLLAMA_MODEL: "${AETHER_OLLAMA_MODEL:?Set an installed model with the ollama_chat/ prefix}"
+    volumes:
+      - ./infra/litellm/ollama.yaml:/app/ollama.yaml:ro
+    depends_on:
+      ollama-relay: {condition: service_started}
+
+  ollama-relay:
+    image: nginx:1.28-alpine
+    volumes:
+      - ./infra/ollama/default.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [models, ollama-host]
+
+networks:
+  ollama-host:

@@ -10,10 +10,10 @@ export default async function Home() {
       <header className="mb-10">
         <h1 className="text-3xl font-semibold tracking-tight">Aether AI Platform</h1>
         <p className="mt-3 text-slate-600 dark:text-slate-400">
-          Check platform readiness and run a local model diagnostic.
+          Run a task through Planner, Executor, and Reviewer.
         </p>
       </header>
-      {identityUrl && <IdentityPanel identityUrl={identityUrl} />}
+      {identityUrl && <IdentityPanel identityUrl={identityUrl} ollamaEnabled={process.env.AETHER_WEB_OLLAMA === "1"} />}
       <Diagnostics />
     </main>
   );

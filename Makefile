@@ -3,7 +3,9 @@ PYTHON ?= python3.12
 ENV_FILE ?= .env
 DC = $(COMPOSE) --env-file $(ENV_FILE)
 
-.PHONY: help init config up identity-config down logs status migrate lint test build smoke
+export SUBJECT MODEL
+
+.PHONY: workspace-init help init config up identity-config down logs status migrate lint test build smoke
 help:
 	@printf '%s\n' 'make init config up identity-config down logs status migrate lint test build smoke'
 
@@ -45,3 +47,7 @@ build:
 smoke:
 	$(DC) exec -T api alembic current --check-heads
 	$(PYTHON) scripts/smoke.py
+
+workspace-init:
+	@test -n "$$SUBJECT" || { echo "Usage: make workspace-init SUBJECT=<Keycloak subject> [MODEL=<installed Ollama tag>]"; exit 1; }
+	$(DC) exec -T -e SUBJECT -e MODEL postgres psql -X -U aether -d aether -v ON_ERROR_STOP=1 < scripts/workspace-init.sql
